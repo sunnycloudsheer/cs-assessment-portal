@@ -2,35 +2,47 @@
 
 Internal recruitment assessment portal for Cloudsheer Consulting. **Confidential — do not share this repository.**
 
-Current paper: 60 scenario-based questions, 60 minutes, auto-lock on timeout.
+Multi-test portal with per-candidate invitation links, 60-minute auto-locking papers, signed result codes, and recruiter tools.
+
+## Structure
+
+```
+index.html            Landing page — "access by invitation only"
+invite.html           RECRUITER: generate personal candidate links (single or bulk), email/WhatsApp buttons
+verify.html           RECRUITER: paste a Result Code to see the verified score
+assets/app.css        Shared design (Inter font, exam layout)
+assets/app.js         Shared exam engine (invite gate, timer, lock, scoring, result codes)
+assets/tests.js       Registry of assessments (id, title, minutes, questions)
+t/<test-id>/          One folder per assessment: index.html (config + markup) + questions.js
+```
 
 ## How it works
 
-- Candidate opens the test link, enters name + email, and clicks **Start Test** — the 60-minute timer starts.
-- The timer survives page refreshes — it cannot be paused or reset.
-- When time runs out, the test **auto-submits and locks**. One attempt per device (browser).
-- Pass mark: 65% (39/60). No negative marking.
-- Correct answers are stored as SHA-256 hashes in `questions.js`, so they cannot be read from the page source.
-- On completion the candidate gets a signed **Result Code** plus an on-screen result (score, time used, tab-switch count) to screenshot.
+- The recruiter opens `invite.html`, selects the assessment, and enters candidates (one or many, `Name, email` per line). Each candidate gets a **unique signed link**; their name/email/invite-ID are locked inside it.
+- A test page opened **without a valid invitation link** shows "Personal invitation required" — the plain URL cannot start a test.
+- The 60-minute timer starts at Start, survives refreshes, **auto-submits and locks** at zero. One attempt per invite per device.
+- Pass mark: 65%. No negative marking. Tab switches are counted and reported.
+- Correct answers exist only as SHA-256 hashes in `questions.js` — not readable from source.
+- On completion the candidate gets a signed **Result Code**; the recruiter verifies it on `verify.html` (shows GENUINE/modified, score, time, tab switches, assessment name, invite ID).
 
-## Checking a candidate's score (recruiter)
+## Adding a new test series
 
-1. Ask the candidate to send you their **Result Code** and screenshot.
-2. Open `verify.html` on the live site.
-3. Paste the code — you'll see the verified score, time used, and tab switches, plus a **GENUINE / modified** signature check so fake screenshots can't fool you.
+1. Copy `t/sf-admin-1/` to `t/<new-id>/`, edit `TEST_CONFIG` in its `index.html` (id, title, minutes, passPercent).
+2. Generate its `questions.js` with the generator script (question data + hashed answers, option order shuffled).
+3. Add the paper to `assets/tests.js` so it appears in the invite generator dropdown.
 
-## Files
+## Known limitations (static hosting, no server)
 
-- `index.html` — the test app (timer, navigation, scoring, lock)
-- `questions.js` — auto-generated question bank with hashed answer key
-- `verify.html` — recruiter-only result verification page
+- Results are not stored centrally; candidates must send their Result Code/screenshot.
+- A candidate could forward their personal link to someone on another device — but the result would carry the invited candidate's name, making that pointless.
+- A technically skilled person could bypass client-side protections; acceptable for recruitment screening.
 
-## Resetting a device for a re-attempt
+## Resetting a candidate's attempt (same device)
 
-Open the browser DevTools console on the test page and run:
+Browser DevTools console on the test page:
 
 ```js
-localStorage.removeItem('cloudsheer_sfadmin_test_v1'); location.reload();
+Object.keys(localStorage).filter(k => k.startsWith('cs_assess_')).forEach(k => localStorage.removeItem(k)); location.reload();
 ```
 
 © Cloudsheer Consulting

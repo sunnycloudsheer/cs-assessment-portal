@@ -3,50 +3,40 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
 <title>Result Verification — Cloudsheer</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔑</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
 <style>
-  :root {
-    --blue: #0176d3; --blue-dark: #014486; --navy: #032d60; --green: #2e844a;
-    --red: #ba0517; --border: #dde4ee; --text: #16325c; --muted: #64748b;
-  }
-  * { margin: 0; padding: 0; box-sizing: border-box; font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
-  body { background: linear-gradient(160deg, #eaf2fc, #f4f7fb); min-height: 100vh; color: var(--text); }
-  .container { max-width: 680px; margin: 0 auto; padding: 40px 16px; }
-  .card { background: #fff; border: 1px solid var(--border); border-radius: 18px; padding: 32px; box-shadow: 0 8px 30px rgba(3,45,96,.10); }
-  h1 { color: var(--navy); font-size: 24px; margin-bottom: 6px; }
-  .sub { color: var(--muted); margin-bottom: 22px; font-size: 15px; }
-  textarea { width: 100%; min-height: 120px; padding: 14px; border: 1.5px solid var(--border); border-radius: 10px; font-family: ui-monospace, Menlo, monospace; font-size: 13px; resize: vertical; }
-  textarea:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 4px rgba(1,118,211,.12); }
-  .btn { margin-top: 14px; background: linear-gradient(135deg, var(--blue), var(--blue-dark)); color: #fff; border: none; border-radius: 10px; padding: 13px 26px; font-size: 16px; font-weight: 700; cursor: pointer; }
-  .btn:hover { opacity: .92; }
-  .badge { display: inline-block; padding: 8px 22px; border-radius: 999px; font-weight: 800; font-size: 16px; color: #fff; margin-top: 22px; }
-  .badge.pass { background: var(--green); } .badge.fail { background: var(--red); }
-  .valid { margin-top: 14px; padding: 12px; border-radius: 10px; font-weight: 700; text-align: center; }
-  .valid.ok { background: #eaf6ee; border: 1px solid #bfe3cb; color: var(--green); }
-  .valid.bad { background: #fdf0ef; border: 1px solid #f3b8b5; color: var(--red); }
-  table { width: 100%; border-collapse: collapse; margin-top: 18px; }
-  td { padding: 10px 8px; border-bottom: 1px solid var(--border); font-size: 15px; }
-  td:first-child { color: var(--muted); font-weight: 600; }
-  td:last-child { font-weight: 700; text-align: right; color: var(--navy); }
-  .hidden { display: none; }
+  textarea#code-input { min-height: 120px; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; resize: vertical; }
+  .valid { margin-top: 18px; padding: 13px 16px; border-radius: 11px; font-weight: 600; text-align: center; font-size: 14.5px; }
+  .valid.ok { background: var(--green-bg); color: var(--green); }
+  .valid.bad { background: var(--red-bg); color: var(--red); }
 </style>
 </head>
 <body>
-<div class="container">
-  <div class="card">
-    <h1>🔑 Result Verification</h1>
-    <p class="sub">Recruiter use only. Paste the candidate's Result Code below to see and verify their score.</p>
-    <textarea id="code-input" placeholder="Paste the Result Code here..."></textarea>
-    <button class="btn" id="btn-verify">Verify Result</button>
-    <div id="output" class="hidden">
-      <div id="valid-box" class="valid"></div>
-      <div style="text-align:center;"><span id="badge"></span></div>
-      <table id="result-table"></table>
+  <div class="start-wrap">
+    <div class="card start-card">
+      <img class="start-logo" src="assets/cloudsheer-logo.png" alt="Cloudsheer Consulting logo">
+      <div class="eyebrow">Recruiter Only</div>
+      <h1>🔑 Result Verification</h1>
+      <p class="subtitle">Paste the candidate's Result Code below to see and verify their score.</p>
+      <textarea id="code-input" placeholder="Paste the Result Code here..."></textarea>
+      <div style="margin-top:16px;">
+        <button class="btn" id="btn-verify">Verify Result</button>
+      </div>
+      <div id="output" class="hidden">
+        <div id="valid-box" class="valid"></div>
+        <div style="text-align:center; margin-top:18px;"><span id="badge"></span></div>
+        <table class="result-table" id="result-table"></table>
+      </div>
+      <div id="error" class="valid bad hidden">❌ This code is not readable. Please check that the full code was copied.</div>
     </div>
-    <div id="error" class="valid bad hidden" style="margin-top:18px;">❌ This code is not readable. Please check that the full code was copied.</div>
   </div>
-</div>
+  <footer>© Cloudsheer Consulting — Assessment Portal</footer>
 <script>
 (function () {
   const SIGN_SALT = 'cloudsheer-verify-2026';
@@ -77,9 +67,11 @@
         : '⚠️ WARNING: signature does not match — this code may have been modified!';
       const pass = r.p >= PASS_PERCENT;
       $('badge').className = 'badge ' + (pass ? 'pass' : 'fail');
-      $('badge').textContent = pass ? 'PASS — ' + r.p + '%' : 'FAIL — ' + r.p + '%';
+      $('badge').textContent = (pass ? 'PASS — ' : 'FAIL — ') + r.p + '%';
       $('result-table').innerHTML =
         row('Candidate', esc(r.n)) + row('Email', esc(r.e)) +
+        row('Assessment', esc(r.ti || r.w || '—')) +
+        row('Invite ID', esc(r.i || '—')) +
         row('Score', r.c + ' / ' + r.t + ' (' + r.p + '%)') +
         row('Questions answered', r.a + ' of ' + r.t) +
         row('Time used', r.m + ' min ' + r.s + ' sec' + (r.o ? ' — time expired, auto-submitted' : '')) +

@@ -1,0 +1,313 @@
+// Cloudsheer Assessment Portal — shared exam engine.
+// Each test page defines window.TEST_CONFIG = { id, title, minutes, passPercent }
+// and provides QUESTIONS / ANSWER_HASHES / HASH_SALT via its questions.js.
+// Access requires a signed personal invitation token in the ?inv= URL parameter.
+(function () {
+  const CFG = window.TEST_CONFIG;
+  const DURATION_MS = CFG.minutes * 60 * 1000;
+  const PASS_PERCENT = CFG.passPercent;
+  const SIGN_SALT = 'cloudsheer-verify-2026';
+  const INVITE_SALT = 'cloudsheer-invite-2026';
+
+  const $ = (id) => document.getElementById(id);
+  let invite = null; // { n: name, e: email, i: inviteId }
+  let KEY = null;
+  let state = null;
+  let current = 0;
+  let timerInterval = null;
+  let finishing = false;
+
+  // ---------- helpers ----------
+  async function sha256(text) {
+    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+    return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+  }
+  function b64decode(s) { return decodeURIComponent(escape(atob(s))); }
+  function b64encode(s) { return btoa(unescape(encodeURIComponent(s))); }
+
+  function load() {
+    try { return JSON.parse(localStorage.getItem(KEY)) || null; } catch { return null; }
+  }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {} }
+  function marked() { if (!state.marked) state.marked = []; return state.marked; }
+
+  function show(screen) {
+    ['screen-noinvite', 'screen-start', 'screen-test', 'screen-result'].forEach(function (s) {
+      const el = $(s); if (el) el.classList.add('hidden');
+    });
+    $(screen).classList.remove('hidden');
+  }
+
+  // ---------- invitation gate ----------
+  async function parseInvite() {
+    let raw = null;
+    try { raw = new URLSearchParams(location.search).get('inv'); } catch {}
+    if (!raw) return null;
+    try {
+      const dot = raw.lastIndexOf('.');
+      if (dot < 0) return null;
+      const payload = b64decode(raw.slice(0, dot));
+      const sig = raw.slice(dot + 1);
+      const expected = (await sha256(INVITE_SALT + '|' + payload)).slice(0, 16);
+      if (expected !== sig) return null;
+      const p = JSON.parse(payload);
+      if (!p.n || !p.e || !p.i || p.t !== CFG.id) return null;
+      return p;
+    } catch { return null; }
+  }
+
+  // ---------- start ----------
+  $('btn-start').addEventListener('click', function () {
+    try { localStorage.setItem('__cs_probe', '1'); localStorage.removeItem('__cs_probe'); }
+    catch {
+      $('start-error').textContent = 'Your browser is blocking storage (private/incognito mode?). Please open your invitation link in a normal browser window.';
+      $('start-error').classList.remove('hidden');
+      return;
+    }
+    if (load()) { boot(); return; } // already started with this invitation — resume, don't restart
+    state = {
+      name: invite.n, email: invite.e, inviteId: invite.i,
+      startedAt: Date.now(), endAt: Date.now() + DURATION_MS,
+      answers: Array(QUESTIONS.length).fill(null),
+      marked: [], tabSwitches: 0, completed: false, result: null, code: null
+    };
+    save();
+    beginTest();
+  });
+
+  // ---------- exam ----------
+  function beginTest() {
+    show('screen-test');
+    $('test-cand').textContent = state.name;
+    buildPalette();
+    render();
+    tick();
+    if (timerInterval) clearInterval(timerInterval);
+    timerInterval = setInterval(tick, 1000);
+  }
+
+  function tick() {
+    const left = state.endAt - Date.now();
+    if (left <= 0) { finish(true); return; }
+    const m = Math.floor(left / 60000), s = Math.floor((left % 60000) / 1000);
+    $('timer-text').textContent = String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+    if (left < 5 * 60000) $('timer').classList.add('warning');
+  }
+
+  function render() {
+    const q = QUESTIONS[current];
+    $('q-num').textContent = 'Question ' + (current + 1) + ' of ' + QUESTIONS.length;
+    $('q-text').textContent = q.q;
+    const isMarked = marked().indexOf(current) !== -1;
+    $('btn-mark').className = 'mark-btn' + (isMarked ? ' on' : '');
+    $('mark-label').textContent = isMarked ? 'Marked for review' : 'Mark for review';
+    const box = $('q-options');
+    box.innerHTML = '';
+    q.options.forEach(function (opt, i) {
+      const div = document.createElement('div');
+      div.className = 'option' + (state.answers[current] === i ? ' selected' : '');
+      div.setAttribute('role', 'radio');
+      div.setAttribute('aria-checked', state.answers[current] === i ? 'true' : 'false');
+      const radio = document.createElement('span');
+      radio.className = 'radio';
+      const letter = document.createElement('span');
+      letter.className = 'opt-letter';
+      letter.textContent = String.fromCharCode(65 + i) + '.';
+      div.appendChild(radio);
+      div.appendChild(letter);
+      div.appendChild(document.createTextNode(' ' + opt));
+      div.addEventListener('click', function () {
+        state.answers[current] = i; save(); render();
+      });
+      box.appendChild(div);
+    });
+    $('btn-prev').disabled = current === 0;
+    $('btn-next').disabled = current === QUESTIONS.length - 1;
+    const answered = state.answers.filter(a => a !== null).length;
+    $('progress-text').innerHTML = '<strong>' + answered + '</strong> of ' + QUESTIONS.length + ' answered';
+    $('progress-bar').style.width = Math.round((answered / QUESTIONS.length) * 100) + '%';
+    updatePalette();
+  }
+
+  function buildPalette() {
+    const p = $('palette');
+    p.innerHTML = '';
+    QUESTIONS.forEach(function (_, i) {
+      const b = document.createElement('button');
+      b.textContent = i + 1;
+      b.addEventListener('click', function () { current = i; render(); });
+      p.appendChild(b);
+    });
+  }
+  function updatePalette() {
+    Array.from($('palette').children).forEach(function (b, i) {
+      let cls = '';
+      if (state.answers[i] !== null) cls = 'answered';
+      if (marked().indexOf(i) !== -1) cls = 'marked';
+      if (i === current) cls += ' current';
+      b.className = cls;
+    });
+  }
+
+  $('btn-mark').addEventListener('click', function () {
+    const m = marked();
+    const idx = m.indexOf(current);
+    if (idx === -1) m.push(current); else m.splice(idx, 1);
+    save(); render();
+  });
+  $('btn-prev').addEventListener('click', function () { if (current > 0) { current--; render(); } });
+  $('btn-next').addEventListener('click', function () { if (current < QUESTIONS.length - 1) { current++; render(); } });
+
+  // keyboard shortcuts: A–D select, arrow keys navigate
+  document.addEventListener('keydown', function (e) {
+    if (!state || state.completed) return;
+    if ($('screen-test').classList.contains('hidden')) return;
+    if (!$('submit-modal').classList.contains('hidden')) return;
+    if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+    const k = e.key.toLowerCase();
+    if (['a', 'b', 'c', 'd'].indexOf(k) !== -1) { state.answers[current] = k.charCodeAt(0) - 97; save(); render(); }
+    else if (e.key === 'ArrowRight' && current < QUESTIONS.length - 1) { current++; render(); }
+    else if (e.key === 'ArrowLeft' && current > 0) { current--; render(); }
+  });
+
+  // ---------- submit modal ----------
+  $('btn-submit').addEventListener('click', function () {
+    const answered = state.answers.filter(a => a !== null).length;
+    const un = QUESTIONS.length - answered;
+    $('m-answered').textContent = answered + ' of ' + QUESTIONS.length;
+    $('m-unanswered').textContent = String(un);
+    $('m-unanswered-row').style.display = un > 0 ? '' : 'none';
+    $('m-marked').textContent = String(marked().length);
+    $('m-marked-row').style.display = marked().length > 0 ? '' : 'none';
+    $('submit-modal').classList.remove('hidden');
+  });
+  $('m-cancel').addEventListener('click', function () { $('submit-modal').classList.add('hidden'); });
+  $('m-confirm').addEventListener('click', function () {
+    $('submit-modal').classList.add('hidden');
+    finish(false);
+  });
+
+  // count tab switches during the assessment (shown on result)
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden && state && !state.completed && state.endAt) { state.tabSwitches++; save(); }
+  });
+
+  // ---------- scoring (answers are hashed; compare hash of chosen option) ----------
+  async function computeScore() {
+    let correct = 0;
+    for (let i = 0; i < QUESTIONS.length; i++) {
+      const a = state.answers[i];
+      if (a === null) continue;
+      const h = await sha256(HASH_SALT + '|' + i + '|' + a);
+      if (h === ANSWER_HASHES[i]) correct++;
+    }
+    return correct;
+  }
+
+  async function makeResultCode(r) {
+    const payload = JSON.stringify({
+      n: state.name, e: state.email, c: r.correct, t: r.total, p: r.percent,
+      a: r.answered, m: r.usedMinutes, s: r.usedSeconds, x: r.tabSwitches,
+      d: r.finishedAt, o: r.timedOut ? 1 : 0,
+      w: CFG.id, ti: CFG.title, i: state.inviteId
+    });
+    const sig = (await sha256(SIGN_SALT + '|' + payload)).slice(0, 16);
+    return b64encode(payload) + '.' + sig;
+  }
+
+  async function finish(timedOut) {
+    if (finishing) return;
+    finishing = true;
+    if (timerInterval) clearInterval(timerInterval);
+    if (state.completed) { showResult(); finishing = false; return; }
+    const correct = await computeScore();
+    const answered = state.answers.filter(a => a !== null).length;
+    const usedMs = Math.min(Date.now() - state.startedAt, DURATION_MS);
+    const r = {
+      correct: correct, total: QUESTIONS.length, answered: answered,
+      percent: Math.round((correct / QUESTIONS.length) * 100),
+      timedOut: !!timedOut,
+      usedMinutes: Math.floor(usedMs / 60000), usedSeconds: Math.floor((usedMs % 60000) / 1000),
+      finishedAt: new Date().toLocaleString(), tabSwitches: state.tabSwitches
+    };
+    state.completed = true;
+    state.result = r;
+    state.code = await makeResultCode(r);
+    save();
+    showResult();
+    finishing = false;
+  }
+
+  // ---------- copy with fallback ----------
+  function copyFallback(text) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+  function copyCode() {
+    const code = state.code || '';
+    const done = function (ok) {
+      $('btn-copy').textContent = ok ? '✓ Copied!' : 'Copy Result Code';
+      $('copy-hint').textContent = ok ? '' : 'Copy did not work — press and hold the code above to select and copy it manually.';
+      if (ok) setTimeout(function () { $('btn-copy').textContent = 'Copy Result Code'; }, 2000);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(code).then(function () { done(true); }, function () { done(copyFallback(code)); });
+    } else {
+      done(copyFallback(code));
+    }
+  }
+  $('btn-copy').addEventListener('click', copyCode);
+
+  function showResult() {
+    const r = state.result;
+    show('screen-result');
+    const pass = r.percent >= PASS_PERCENT;
+    $('result-badge').innerHTML = '<span class="badge ' + (pass ? 'pass">PASS' : 'fail">FAIL') + '</span>';
+    const ringColor = pass ? 'var(--green)' : 'var(--red)';
+    $('score-ring').style.background = 'conic-gradient(' + ringColor + ' ' + (r.percent * 3.6) + 'deg, #e6ecf5 0deg)';
+    $('result-pct').textContent = r.percent + '%';
+    $('result-frac').textContent = r.correct + ' / ' + r.total + ' correct';
+    $('result-table').innerHTML =
+      row('Candidate', esc(state.name)) +
+      row('Email', esc(state.email)) +
+      row('Assessment', esc(CFG.title)) +
+      row('Questions answered', r.answered + ' of ' + r.total) +
+      row('Correct answers', r.correct) +
+      row('Score', r.percent + '% (pass mark ' + PASS_PERCENT + '%)') +
+      row('Time used', r.usedMinutes + ' min ' + r.usedSeconds + ' sec' + (r.timedOut ? ' — time expired, auto-submitted' : '')) +
+      row('Tab switches during assessment', r.tabSwitches) +
+      row('Completed at', r.finishedAt);
+    $('result-code').textContent = state.code || '(code unavailable)';
+  }
+  function row(k, v) { return '<tr><td>' + k + '</td><td>' + v + '</td></tr>'; }
+  function esc(s) { const d = document.createElement('div'); d.textContent = s == null ? '' : String(s); return d.innerHTML; }
+
+  // ---------- boot: invitation gate → resume / lock / start ----------
+  function boot() {
+    state = load();
+    if (state && state.completed) {
+      showResult();
+    } else if (state && state.endAt) {
+      if (Date.now() >= state.endAt) { finish(true); }
+      else { beginTest(); }
+    } else {
+      $('id-name').textContent = invite.n;
+      $('id-email').textContent = invite.e;
+      show('screen-start');
+    }
+  }
+
+  (async function init() {
+    invite = await parseInvite();
+    if (!invite) { show('screen-noinvite'); return; }
+    KEY = 'cs_assess_' + CFG.id + '_' + invite.i;
+    boot();
+  })();
+})();

@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Invite Generator — Cloudsheer</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✉️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+<style>
+  .cand-card { border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; margin-top: 14px; background: #fff; }
+  .cand-name { font-weight: 700; color: var(--navy); font-size: 15.5px; }
+  .cand-email { color: var(--muted); font-size: 13.5px; margin-bottom: 10px; }
+  .cand-link { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; color: var(--muted); word-break: break-all; background: #f6f8fc; border-radius: 8px; padding: 9px 11px; margin-bottom: 11px; max-height: 64px; overflow-y: auto; }
+  .cand-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .mini-btn { display: inline-flex; align-items: center; gap: 6px; border: none; border-radius: 8px; padding: 9px 15px; font-size: 13px; font-weight: 600; cursor: pointer; text-decoration: none; }
+  .mini-btn.copy { background: var(--blue); color: #fff; }
+  .mini-btn.copy:hover { background: var(--blue-dark); }
+  .mini-btn.mail { background: #eef5fd; color: var(--blue-dark); }
+  .mini-btn.mail:hover { background: #dcebfb; }
+  .mini-btn.wa { background: var(--green-bg); color: var(--green); }
+  .mini-btn.wa:hover { background: #d7edde; }
+  .inv-id { font-size: 11.5px; color: var(--muted); margin-top: 9px; }
+  .out-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 28px; flex-wrap: wrap; }
+  .hint { color: var(--muted); font-size: 13px; margin-top: 7px; }
+</style>
+</head>
+<body>
+  <div class="start-wrap" style="max-width: 760px;">
+    <div class="card start-card">
+      <img class="start-logo" src="assets/cloudsheer-logo.png" alt="Cloudsheer Consulting logo">
+      <div class="eyebrow">Recruiter Only</div>
+      <h1>✉️ Invite Generator</h1>
+      <p class="subtitle">Add one candidate or a whole list — every candidate gets their own personal link. Send each link only to its candidate.</p>
+
+      <label for="inv-test">Assessment</label>
+      <select id="inv-test"></select>
+
+      <label for="inv-list">Candidates — one per line: <span style="color:var(--muted); font-weight:500;">Full Name, email</span></label>
+      <textarea id="inv-list" rows="5" placeholder="Rahul Kumar, rahul@example.com&#10;Priya Sharma, priya@example.com&#10;Amit Verma, amit@example.com"></textarea>
+      <p class="hint">Tip: you can paste many lines at once from Excel or WhatsApp.</p>
+
+      <p id="inv-error" class="form-error hidden"></p>
+
+      <div style="margin-top:22px;">
+        <button class="btn block" id="btn-generate" style="padding:15px;">Generate personal links</button>
+      </div>
+
+      <div id="inv-output" class="hidden">
+        <div class="out-head">
+          <div class="rules-title" style="margin:0;">Generated links (<span id="out-count"></span>)</div>
+          <button class="btn secondary" id="btn-copy-all" style="padding:9px 18px; font-size:13.5px;">📋 Copy all links</button>
+        </div>
+        <div id="out-list"></div>
+        <div class="note info" style="text-align:left; margin-top:18px;">
+          ℹ️ Each candidate's name and email are locked inside their link — their result will always show their identity, and their Result Code carries the same Invite ID shown below their link. Links work once per device.
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer>© Cloudsheer Consulting — Assessment Portal</footer>
+
+<script src="assets/tests.js"></script>
+<script>
+(function () {
+  const INVITE_SALT = 'cloudsheer-invite-2026';
+  const $ = (id) => document.getElementById(id);
+  let generated = []; // {name, email, link, id}
+
+  const sel = $('inv-test');
+  TESTS.forEach(function (t) {
+    const o = document.createElement('option');
+    o.value = t.id;
+    o.textContent = t.title + ' (' + t.questions + ' questions, ' + t.minutes + ' min)';
+    sel.appendChild(o);
+  });
+
+  async function sha256(text) {
+    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+    return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+  }
+  function b64encode(s) { return btoa(unescape(encodeURIComponent(s))); }
+  function randomId() {
+    const a = new Uint8Array(5);
+    crypto.getRandomValues(a);
+    return Array.from(a).map(b => b.toString(16).padStart(2, '0')).join('');
+  }
+  function esc(s) { const d = document.createElement('div'); d.textContent = s == null ? '' : String(s); return d.innerHTML; }
+
+  function parseLines(text) {
+    const ok = [], bad = [];
+    text.split('\n').map(l => l.trim()).filter(Boolean).forEach(function (line) {
+      const comma = line.lastIndexOf(',');
+      let name = '', email = '';
+      if (comma !== -1) {
+        name = line.slice(0, comma).trim();
+        email = line.slice(comma + 1).trim();
+      } else {
+        // allow "Name email" separated by whitespace
+        const m = line.match(/^(.*)\s+(\S+@\S+\.\S+)$/);
+        if (m) { name = m[1].trim(); email = m[2].trim(); }
+      }
+      if (name && /^\S+@\S+\.\S+$/.test(email)) ok.push({ name: name, email: email });
+      else bad.push(line);
+    });
+    return { ok: ok, bad: bad };
+  }
+
+  function testTitle() {
+    const t = TESTS.filter(function (x) { return x.id === sel.value; })[0];
+    return t ? t.title : 'Assessment';
+  }
+
+  function inviteMessage(name, link) {
+    return 'Hello ' + name + ',\n\n'
+      + 'You are invited to complete the ' + testTitle() + ' for Cloudsheer Consulting.\n\n'
+      + 'Your personal assessment link (please do not share it with anyone):\n' + link + '\n\n'
+      + 'Duration: ' + (TESTS.filter(function (x) { return x.id === sel.value; })[0] || { minutes: 60 }).minutes + ' minutes. The timer starts when you click Start. You can attempt it only once.\n'
+      + 'When you finish, please send us the Result Code and a screenshot of your result screen.\n\n'
+      + 'Best of luck!\nCloudsheer Consulting';
+  }
+
+  $('btn-generate').addEventListener('click', async function () {
+    $('inv-error').classList.add('hidden');
+    const parsed = parseLines($('inv-list').value);
+    if (parsed.bad.length) {
+      $('inv-error').textContent = 'These lines are not in "Name, email" format: ' + parsed.bad.join(' | ');
+      $('inv-error').classList.remove('hidden');
+      return;
+    }
+    if (!parsed.ok.length) {
+      $('inv-error').textContent = 'Please add at least one candidate as: Full Name, email';
+      $('inv-error').classList.remove('hidden');
+      return;
+    }
+    const base = location.origin + location.pathname.replace(/invite\.html?$/i, '');
+    generated = [];
+    for (const c of parsed.ok) {
+      const inviteId = randomId();
+      const payload = JSON.stringify({ n: c.name, e: c.email, t: sel.value, i: inviteId });
+      const sig = (await sha256(INVITE_SALT + '|' + payload)).slice(0, 16);
+      const token = b64encode(payload) + '.' + sig;
+      generated.push({ name: c.name, email: c.email, id: inviteId, link: base + 't/' + sel.value + '/?inv=' + encodeURIComponent(token) });
+    }
+    renderOutput();
+  });
+
+  function renderOutput() {
+    $('out-count').textContent = generated.length + (generated.length === 1 ? ' candidate' : ' candidates');
+    const list = $('out-list');
+    list.innerHTML = '';
+    generated.forEach(function (g, idx) {
+      const card = document.createElement('div');
+      card.className = 'cand-card';
+      const mailto = 'mailto:' + encodeURIComponent(g.email)
+        + '?subject=' + encodeURIComponent('Cloudsheer Assessment Invitation — ' + testTitle())
+        + '&body=' + encodeURIComponent(inviteMessage(g.name, g.link));
+      const wa = 'https://wa.me/?text=' + encodeURIComponent(inviteMessage(g.name, g.link));
+      card.innerHTML =
+        '<div class="cand-name">' + esc(g.name) + '</div>'
+        + '<div class="cand-email">' + esc(g.email) + '</div>'
+        + '<div class="cand-link">' + esc(g.link) + '</div>'
+        + '<div class="cand-actions">'
+        + '<button class="mini-btn copy" data-idx="' + idx + '">📋 Copy link</button>'
+        + '<a class="mini-btn mail" href="' + mailto + '">✉️ Email invite</a>'
+        + '<a class="mini-btn wa" href="' + wa + '" target="_blank" rel="noopener">💬 WhatsApp</a>'
+        + '</div>'
+        + '<div class="inv-id">Invite ID: <strong>' + esc(g.id) + '</strong></div>';
+      list.appendChild(card);
+    });
+    list.querySelectorAll('button.copy').forEach(function (b) {
+      b.addEventListener('click', function () {
+        copyText(generated[Number(b.getAttribute('data-idx'))].link, b, '📋 Copy link');
+      });
+    });
+    $('inv-output').classList.remove('hidden');
+  }
+
+  function copyFallback(text) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+  function copyText(text, btn, label) {
+    const done = function (ok) {
+      btn.textContent = ok ? '✓ Copied!' : label;
+      if (ok) setTimeout(function () { btn.textContent = label; }, 1800);
+      else alert('Copy did not work — please select the link and copy it manually.');
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(copyFallback(text)); });
+    } else {
+      done(copyFallback(text));
+    }
+  }
+
+  $('btn-copy-all').addEventListener('click', function () {
+    const all = generated.map(function (g) { return g.name + ' <' + g.email + '>: ' + g.link; }).join('\n\n');
+    copyText(all, $('btn-copy-all'), '📋 Copy all links');
+  });
+})();
+</script>
+</body>
+</html>
