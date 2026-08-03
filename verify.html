@@ -48,15 +48,26 @@
     return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
   }
 
+  function unscramble(str) {
+    let out = '';
+    for (let i = 0; i < str.length; i++) {
+      out += String.fromCharCode(str.charCodeAt(i) ^ SIGN_SALT.charCodeAt(i % SIGN_SALT.length));
+    }
+    return out;
+  }
+
   $('btn-verify').addEventListener('click', async function () {
     $('output').classList.add('hidden');
     $('error').classList.add('hidden');
-    const code = $('code-input').value.trim();
+    let code = $('code-input').value.trim();
     try {
+      const v2 = code.indexOf('v2.') === 0;
+      if (v2) code = code.slice(3);
       const dot = code.lastIndexOf('.');
       if (dot < 0) throw new Error('bad');
       const b64 = code.slice(0, dot), sig = code.slice(dot + 1);
-      const payload = decodeURIComponent(escape(atob(b64)));
+      const raw = decodeURIComponent(escape(atob(b64)));
+      const payload = v2 ? unscramble(raw) : raw;
       const expected = (await sha256(SIGN_SALT + '|' + payload)).slice(0, 16);
       const r = JSON.parse(payload);
       const genuine = expected === sig;
@@ -75,7 +86,8 @@
         row('Score', r.c + ' / ' + r.t + ' (' + r.p + '%)') +
         row('Questions answered', r.a + ' of ' + r.t) +
         row('Time used', r.m + ' min ' + r.s + ' sec' + (r.o ? ' — time expired, auto-submitted' : '')) +
-        row('Tab switches during assessment', r.x) +
+        row('Anti-cheating warnings (left the assessment)', r.x) +
+        (r.cs ? row('⚠️ Auto-submitted', 'YES — reached 3 anti-cheating warnings') : '') +
         row('Completed at', esc(String(r.d)));
       $('output').classList.remove('hidden');
     } catch (e) {

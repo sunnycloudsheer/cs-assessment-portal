@@ -77,15 +77,17 @@
       $('btn-start').disabled = false;
       return;
     }
-    if (load()) { boot(); return; } // already started with this invitation — resume, don't restart
+    if (load()) { goFullscreen(); boot(); return; } // already started with this invitation — resume, don't restart
     const t0 = Date.now();
     state = {
       name: invite.n, email: invite.e, inviteId: invite.i,
       startedAt: t0, endAt: t0 + DURATION_MS, maxNow: t0, current: 0,
       answers: Array(QUESTIONS.length).fill(null),
-      marked: [], tabSwitches: 0, completed: false, result: null, code: null
+      marked: [], tabSwitches: 0, strikes: 0, cheatSubmit: false,
+      completed: false, result: null, code: null
     };
     save();
+    goFullscreen();
     beginTest();
   });
 
@@ -204,10 +206,59 @@
     finish(false);
   });
 
-  // count focus losses during the assessment (tab switch, app switch — shown on result).
-  // window blur catches switching to other apps too and does not fire on refresh.
-  window.addEventListener('blur', function () {
-    if (state && !state.completed && state.endAt) { state.tabSwitches++; save(); }
+  // ---------- anti-cheating: fullscreen + 3-strike violation system ----------
+  const MAX_STRIKES = 3;
+  let lastViolationAt = 0;
+  let unloading = false;
+  window.addEventListener('pagehide', function () { unloading = true; });
+  window.addEventListener('beforeunload', function () { unloading = true; });
+
+  function examInProgress() {
+    return state && !state.completed && state.endAt && !$('screen-test').classList.contains('hidden');
+  }
+
+  function goFullscreen() {
+    const el = document.documentElement;
+    const fn = el.requestFullscreen || el.webkitRequestFullscreen;
+    if (fn) { try { const p = fn.call(el); if (p && p.catch) p.catch(function () {}); } catch {} }
+  }
+
+  function violation() {
+    if (!examInProgress() || finishing || unloading) return;
+    const t = Date.now();
+    if (t - lastViolationAt < 2000) return; // one strike per incident, not per event
+    lastViolationAt = t;
+    state.strikes = (state.strikes || 0) + 1;
+    state.tabSwitches = state.strikes;
+    save();
+    if (state.strikes >= MAX_STRIKES) {
+      $('warn-overlay').classList.add('hidden');
+      state.cheatSubmit = true;
+      save();
+      finish(false);
+      return;
+    }
+    $('warn-count').textContent = state.strikes + ' of ' + MAX_STRIKES;
+    $('warn-overlay').classList.remove('hidden');
+  }
+
+  window.addEventListener('blur', violation);
+  document.addEventListener('visibilitychange', function () { if (document.hidden) violation(); });
+  document.addEventListener('fullscreenchange', function () { if (!document.fullscreenElement) violation(); });
+  $('warn-return').addEventListener('click', function () {
+    $('warn-overlay').classList.add('hidden');
+    goFullscreen();
+  });
+
+  // block copy / right-click / selection / drag of question content during the exam
+  ['contextmenu', 'copy', 'cut', 'selectstart', 'dragstart'].forEach(function (ev) {
+    document.addEventListener(ev, function (e) { if (examInProgress()) e.preventDefault(); });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (!examInProgress()) return;
+    const k = (e.key || '').toLowerCase();
+    if ((e.ctrlKey || e.metaKey) && ['c', 'x', 'p', 's', 'u'].indexOf(k) !== -1) e.preventDefault();
+    if (k === 'f12') e.preventDefault();
   });
 
   // cross-tab lock: the moment this invitation is submitted in any tab,
@@ -233,15 +284,25 @@
     return correct;
   }
 
+  // XOR-scramble the payload so candidates cannot read their score by
+  // base64-decoding the Result Code. The verify page reverses this.
+  function scramble(str) {
+    let out = '';
+    for (let i = 0; i < str.length; i++) {
+      out += String.fromCharCode(str.charCodeAt(i) ^ SIGN_SALT.charCodeAt(i % SIGN_SALT.length));
+    }
+    return out;
+  }
+
   async function makeResultCode(r) {
     const payload = JSON.stringify({
       n: state.name, e: state.email, c: r.correct, t: r.total, p: r.percent,
       a: r.answered, m: r.usedMinutes, s: r.usedSeconds, x: r.tabSwitches,
-      d: r.finishedAt, o: r.timedOut ? 1 : 0,
+      d: r.finishedAt, o: r.timedOut ? 1 : 0, cs: state.cheatSubmit ? 1 : 0,
       w: CFG.id, ti: CFG.title, i: state.inviteId
     });
     const sig = (await sha256(SIGN_SALT + '|' + payload)).slice(0, 16);
-    return b64encode(payload) + '.' + sig;
+    return 'v2.' + b64encode(scramble(payload)) + '.' + sig;
   }
 
   async function finish(timedOut) {
@@ -308,24 +369,18 @@
   }
   $('btn-copy').addEventListener('click', copyCode);
 
+  // The candidate never sees the score — only a submission confirmation.
+  // The score travels sealed inside the Result Code; the recruiter decodes
+  // it on the verify page.
   function showResult() {
     const r = state.result;
+    if (document.fullscreenElement && document.exitFullscreen) { try { document.exitFullscreen().catch(function () {}); } catch {} }
     show('screen-result');
-    const pass = r.percent >= PASS_PERCENT;
-    $('result-badge').innerHTML = '<span class="badge ' + (pass ? 'pass">PASS' : 'fail">FAIL') + '</span>';
-    const ringColor = pass ? 'var(--green)' : 'var(--red)';
-    $('score-ring').style.background = 'conic-gradient(' + ringColor + ' ' + (r.percent * 3.6) + 'deg, #e6ecf5 0deg)';
-    $('result-pct').textContent = r.percent + '%';
-    $('result-frac').textContent = r.correct + ' / ' + r.total + ' correct';
     $('result-table').innerHTML =
       row('Candidate', esc(state.name)) +
       row('Email', esc(state.email)) +
       row('Assessment', esc(CFG.title)) +
       row('Questions answered', r.answered + ' of ' + r.total) +
-      row('Correct answers', r.correct) +
-      row('Score', r.percent + '% (pass mark ' + PASS_PERCENT + '%)') +
-      row('Time used', r.usedMinutes + ' min ' + r.usedSeconds + ' sec' + (r.timedOut ? ' — time expired, auto-submitted' : '')) +
-      row('Tab switches during assessment', r.tabSwitches) +
       row('Completed at', r.finishedAt);
     $('result-code').textContent = state.code || '(code unavailable)';
   }

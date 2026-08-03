@@ -189,6 +189,10 @@ input:focus, textarea:focus, select:focus { outline: none; border-color: var(--b
 .note.lock { background: var(--red-bg); color: var(--red); }
 footer { text-align: center; color: var(--muted); font-size: 12.5px; padding: 0 16px 34px; }
 
+/* ---------- anti-cheating ---------- */
+#screen-test { user-select: none; -webkit-user-select: none; }
+@media print { body { visibility: hidden !important; } }
+
 /* ---------- responsive ---------- */
 @media (max-width: 900px) {
   .exam-wrap { grid-template-columns: 1fr; padding: 16px 12px 50px; }
