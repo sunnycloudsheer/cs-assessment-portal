@@ -293,7 +293,7 @@ const QUESTIONS = [
     "q": "A flow must update the PARENT Account when a Case closes. Which flow element finds that account record?",
     "options": [
       "Screen",
-      "Loop forever",
+      "Decision",
       "Pause",
       "Get Records"
     ]
@@ -338,9 +338,9 @@ const QUESTIONS = [
     "q": "An email alert from a flow never arrives. Which admin-side setting is a common cause?",
     "options": [
       "Email Deliverability set to restricted in the org",
-      "The dashboard theme",
-      "The report format",
-      "The user's chair"
+      "The report folder is private",
+      "Too many dashboards in the org",
+      "The user's password expired"
     ]
   },
   {
@@ -409,10 +409,10 @@ const QUESTIONS = [
   {
     "q": "What are CASE TEAMS for?",
     "options": [
-      "Grouping dashboards",
-      "Combining two orgs",
+      "Sharing a dashboard with the support team",
+      "Merging duplicate cases into one",
       "Letting several users work one case together with defined roles",
-      "Playing team games"
+      "Automatically assigning cases to queues"
     ]
   },
   {
@@ -472,9 +472,9 @@ const QUESTIONS = [
   {
     "q": "A manager wants a report's results emailed automatically every Monday morning. Which feature?",
     "options": [
-      "Manual forwarding",
-      "The Recycle Bin",
-      "A sticky note",
+      "A dashboard filter",
+      "Field history tracking",
+      "Exporting the report manually every Monday",
       "A report subscription"
     ]
   },
@@ -508,9 +508,9 @@ const QUESTIONS = [
   {
     "q": "How can a rep get automatically reminded about an overdue task?",
     "options": [
-      "Hoping to remember",
-      "Asking the admin daily",
-      "A separate paper diary",
+      "A weekly data export",
+      "A lookup filter on Tasks",
+      "A dashboard gauge component",
       "Task reminders and notifications"
     ]
   },

@@ -155,12 +155,12 @@ const QUESTIONS = [
     ]
   },
   {
-    "q": "Who can restore records that OTHER users deleted from the Recycle Bin?",
+    "q": "Another user deleted a record and it is still sitting in the Recycle Bin. Who can restore records deleted by OTHER users?",
     "options": [
       "An admin with Modify All Data",
-      "Any new user",
+      "Any brand-new user",
       "Only the customer",
-      "Nobody"
+      "Only the user who deleted it — no one else"
     ]
   },
   {
