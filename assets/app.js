@@ -31,6 +31,17 @@
   function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {} }
   function marked() { if (!state.marked) state.marked = []; return state.marked; }
 
+  // Monotonic clock guard: candidates cannot gain time by setting the system
+  // clock backwards — time never moves back below the highest timestamp seen.
+  function now() {
+    const t = Date.now();
+    if (state) {
+      if (!state.maxNow || t > state.maxNow) { state.maxNow = t; }
+      return Math.max(t, state.maxNow);
+    }
+    return t;
+  }
+
   function show(screen) {
     ['screen-noinvite', 'screen-start', 'screen-test', 'screen-result'].forEach(function (s) {
       const el = $(s); if (el) el.classList.add('hidden');
@@ -58,16 +69,19 @@
 
   // ---------- start ----------
   $('btn-start').addEventListener('click', function () {
+    $('btn-start').disabled = true; // guard against double-click falling through
     try { localStorage.setItem('__cs_probe', '1'); localStorage.removeItem('__cs_probe'); }
     catch {
       $('start-error').textContent = 'Your browser is blocking storage (private/incognito mode?). Please open your invitation link in a normal browser window.';
       $('start-error').classList.remove('hidden');
+      $('btn-start').disabled = false;
       return;
     }
     if (load()) { boot(); return; } // already started with this invitation — resume, don't restart
+    const t0 = Date.now();
     state = {
       name: invite.n, email: invite.e, inviteId: invite.i,
-      startedAt: Date.now(), endAt: Date.now() + DURATION_MS,
+      startedAt: t0, endAt: t0 + DURATION_MS, maxNow: t0, current: 0,
       answers: Array(QUESTIONS.length).fill(null),
       marked: [], tabSwitches: 0, completed: false, result: null, code: null
     };
@@ -80,6 +94,7 @@
     show('screen-test');
     $('test-cand').textContent = state.name;
     buildPalette();
+    if (typeof state.current === 'number' && state.current >= 0 && state.current < QUESTIONS.length) current = state.current;
     render();
     tick();
     if (timerInterval) clearInterval(timerInterval);
@@ -87,7 +102,8 @@
   }
 
   function tick() {
-    const left = state.endAt - Date.now();
+    const left = state.endAt - now();
+    save(); // persist maxNow so the clock guard survives refreshes
     if (left <= 0) { finish(true); return; }
     const m = Math.floor(left / 60000), s = Math.floor((left % 60000) / 1000);
     $('timer-text').textContent = String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
@@ -95,6 +111,7 @@
   }
 
   function render() {
+    if (state.current !== current) { state.current = current; save(); } // resume on same question after refresh
     const q = QUESTIONS[current];
     $('q-num').textContent = 'Question ' + (current + 1) + ' of ' + QUESTIONS.length;
     $('q-text').textContent = q.q;
@@ -187,9 +204,21 @@
     finish(false);
   });
 
-  // count tab switches during the assessment (shown on result)
-  document.addEventListener('visibilitychange', function () {
-    if (document.hidden && state && !state.completed && state.endAt) { state.tabSwitches++; save(); }
+  // count focus losses during the assessment (tab switch, app switch — shown on result).
+  // window blur catches switching to other apps too and does not fire on refresh.
+  window.addEventListener('blur', function () {
+    if (state && !state.completed && state.endAt) { state.tabSwitches++; save(); }
+  });
+
+  // cross-tab lock: the moment this invitation is submitted in any tab,
+  // every other open tab locks too — a second tab cannot be used to re-grade.
+  window.addEventListener('storage', function (e) {
+    if (e.key !== KEY) return;
+    const fresh = load();
+    if (!fresh || !fresh.completed || (state && state.completed)) return;
+    state = fresh;
+    if (timerInterval) clearInterval(timerInterval);
+    showResult();
   });
 
   // ---------- scoring (answers are hashed; compare hash of chosen option) ----------
@@ -220,21 +249,35 @@
     finishing = true;
     if (timerInterval) clearInterval(timerInterval);
     if (state.completed) { showResult(); finishing = false; return; }
-    const correct = await computeScore();
-    const answered = state.answers.filter(a => a !== null).length;
-    const usedMs = Math.min(Date.now() - state.startedAt, DURATION_MS);
-    const r = {
-      correct: correct, total: QUESTIONS.length, answered: answered,
-      percent: Math.round((correct / QUESTIONS.length) * 100),
-      timedOut: !!timedOut,
-      usedMinutes: Math.floor(usedMs / 60000), usedSeconds: Math.floor((usedMs % 60000) / 1000),
-      finishedAt: new Date().toLocaleString(), tabSwitches: state.tabSwitches
-    };
-    state.completed = true;
-    state.result = r;
-    state.code = await makeResultCode(r);
-    save();
-    showResult();
+    try {
+      const correct = await computeScore();
+      const answered = state.answers.filter(a => a !== null).length;
+      const usedMs = Math.min(now() - state.startedAt, DURATION_MS);
+      const r = {
+        correct: correct, total: QUESTIONS.length, answered: answered,
+        percent: Math.round((correct / QUESTIONS.length) * 100),
+        timedOut: !!timedOut,
+        usedMinutes: Math.floor(usedMs / 60000), usedSeconds: Math.floor((usedMs % 60000) / 1000),
+        finishedAt: new Date().toLocaleString(), tabSwitches: state.tabSwitches
+      };
+      state.completed = true;
+      state.result = r;
+      state.code = await makeResultCode(r);
+      save();
+      showResult();
+    } catch (err) {
+      // never fail open: lock the attempt and tell the candidate to contact the recruiter
+      state.completed = true;
+      state.result = state.result || {
+        correct: 0, total: QUESTIONS.length,
+        answered: state.answers.filter(a => a !== null).length,
+        percent: 0, timedOut: !!timedOut, usedMinutes: 0, usedSeconds: 0,
+        finishedAt: new Date().toLocaleString(), tabSwitches: state.tabSwitches, error: true
+      };
+      save();
+      showResult();
+      alert('Something went wrong while submitting. Please take a screenshot of this screen and contact the recruiter.');
+    }
     finishing = false;
   }
 
@@ -305,6 +348,14 @@
   }
 
   (async function init() {
+    if (!window.crypto || !window.crypto.subtle || !window.TextEncoder) {
+      show('screen-noinvite');
+      const h = document.querySelector('#screen-noinvite h1');
+      const p = document.querySelector('#screen-noinvite .subtitle');
+      if (h) h.textContent = 'Browser not supported';
+      if (p) p.innerHTML = 'Please open your invitation link in an up-to-date browser (Chrome, Edge, Firefox or Safari).';
+      return;
+    }
     invite = await parseInvite();
     if (!invite) { show('screen-noinvite'); return; }
     KEY = 'cs_assess_' + CFG.id + '_' + invite.i;

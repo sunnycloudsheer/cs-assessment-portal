@@ -174,9 +174,9 @@ input:focus, textarea:focus, select:focus { outline: none; border-color: var(--b
 .score-ring .inner { width: 142px; height: 142px; border-radius: 50%; background: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; }
 .score-pct { font-size: 40px; font-weight: 800; color: var(--navy); line-height: 1; }
 .score-frac { font-size: 13.5px; color: var(--muted); font-weight: 600; margin-top: 6px; }
-.result-table { width: 100%; border-collapse: collapse; margin-top: 26px; text-align: left; }
-.result-table td { padding: 11px 6px; border-bottom: 1px solid var(--border); font-size: 14.5px; }
-.result-table td:first-child { color: var(--muted); font-weight: 500; }
+.result-table { width: 100%; border-collapse: collapse; margin-top: 26px; text-align: left; table-layout: fixed; }
+.result-table td { padding: 11px 6px; border-bottom: 1px solid var(--border); font-size: 14.5px; overflow-wrap: anywhere; }
+.result-table td:first-child { color: var(--muted); font-weight: 500; width: 42%; }
 .result-table td:last-child { font-weight: 600; text-align: right; color: var(--navy); }
 .code-box { margin-top: 26px; background: var(--navy); border-radius: 14px; padding: 20px 22px; text-align: left; }
 .code-title { color: #9cc3ec; font-size: 11.5px; font-weight: 700; letter-spacing: 1.6px; text-transform: uppercase; margin-bottom: 12px; }
