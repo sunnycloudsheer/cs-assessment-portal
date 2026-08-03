@@ -39,9 +39,9 @@
       <label for="inv-test">Assessment</label>
       <select id="inv-test"></select>
 
-      <label for="inv-list">Candidates — one per line: <span style="color:var(--muted); font-weight:500;">Full Name, email</span></label>
-      <textarea id="inv-list" rows="5" placeholder="Rahul Kumar, rahul@example.com&#10;Priya Sharma, priya@example.com&#10;Amit Verma, amit@example.com"></textarea>
-      <p class="hint">Tip: you can paste many lines at once from Excel or WhatsApp.</p>
+      <label for="inv-list">Candidates — one per line: <span style="color:var(--muted); font-weight:500;">Full Name, email &nbsp;(or just the email)</span></label>
+      <textarea id="inv-list" rows="5" placeholder="Rahul Kumar, rahul@example.com&#10;priya@example.com&#10;Amit Verma, amit@example.com"></textarea>
+      <p class="hint">Tip: you can paste many lines at once from Excel or WhatsApp. If you give only an email, the name is created from it automatically.</p>
 
       <p id="inv-error" class="form-error hidden"></p>
 
@@ -90,12 +90,21 @@
   }
   function esc(s) { const d = document.createElement('div'); d.textContent = s == null ? '' : String(s); return d.innerHTML; }
 
+  function nameFromEmail(email) {
+    const words = email.split('@')[0].split(/[._\-+0-9]+/).filter(Boolean)
+      .map(function (p) { return p.charAt(0).toUpperCase() + p.slice(1).toLowerCase(); });
+    return words.join(' ') || email;
+  }
+
   function parseLines(text) {
     const ok = [], bad = [];
     text.split('\n').map(l => l.trim()).filter(Boolean).forEach(function (line) {
       const comma = line.lastIndexOf(',');
       let name = '', email = '';
-      if (comma !== -1) {
+      if (/^\S+@\S+\.\S+$/.test(line)) {
+        // email only — build the name from the email automatically
+        email = line; name = nameFromEmail(line);
+      } else if (comma !== -1) {
         name = line.slice(0, comma).trim();
         email = line.slice(comma + 1).trim();
       } else {
