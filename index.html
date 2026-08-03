@@ -3,59 +3,85 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Salesforce Admin Test — Cloudsheer Consulting</title>
+<title>Cloudsheer Assessment Portal</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☁️</text></svg>">
 <style>
   :root {
-    --blue: #0176d3; --dark: #032d60; --bg: #f3f6fb; --white: #ffffff;
-    --green: #2e844a; --red: #ba0517; --amber: #dd7a01; --border: #d8dde6;
+    --blue: #0176d3; --blue-dark: #014486; --navy: #032d60; --bg: #eef3fa;
+    --white: #ffffff; --green: #2e844a; --red: #ba0517; --amber: #dd7a01;
+    --border: #dde4ee; --text: #16325c; --muted: #64748b;
+    --shadow: 0 8px 30px rgba(3, 45, 96, .10);
   }
-  * { margin: 0; padding: 0; box-sizing: border-box; font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
-  body { background: var(--bg); color: #181818; min-height: 100vh; }
-  .container { max-width: 900px; margin: 0 auto; padding: 20px; }
-  .card { background: var(--white); border: 1px solid var(--border); border-radius: 12px; padding: 28px; box-shadow: 0 2px 8px rgba(3,45,96,.06); }
-  h1 { color: var(--dark); font-size: 26px; margin-bottom: 4px; }
-  .brand { color: var(--blue); font-weight: 600; letter-spacing: .4px; text-transform: uppercase; font-size: 13px; }
-  .subtitle { color: #5c5c5c; margin-bottom: 20px; }
-  ul.rules { margin: 14px 0 20px 22px; line-height: 1.9; }
-  label { font-weight: 600; display: block; margin: 14px 0 6px; }
-  input[type=text], input[type=email] { width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 16px; }
-  .btn { background: var(--blue); color: #fff; border: none; border-radius: 8px; padding: 13px 26px; font-size: 16px; font-weight: 600; cursor: pointer; }
-  .btn:hover { background: #014486; }
-  .btn.secondary { background: #fff; color: var(--dark); border: 1px solid var(--border); }
-  .btn.danger { background: var(--red); }
-  .btn:disabled { opacity: .5; cursor: not-allowed; }
+  * { margin: 0; padding: 0; box-sizing: border-box; font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+  body { background: linear-gradient(160deg, #eaf2fc 0%, #f4f7fb 45%, #e8eefb 100%); min-height: 100vh; color: var(--text); }
+  .container { max-width: 920px; margin: 0 auto; padding: 24px 16px 60px; }
+  .card { background: var(--white); border: 1px solid var(--border); border-radius: 18px; padding: 32px; box-shadow: var(--shadow); }
+  h1 { color: var(--navy); font-size: 28px; letter-spacing: -.3px; }
+  .brand-row { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
+  .brand-mark { width: 46px; height: 46px; border-radius: 12px; background: linear-gradient(135deg, var(--blue), var(--navy)); display: flex; align-items: center; justify-content: center; font-size: 24px; color: #fff; box-shadow: 0 4px 14px rgba(1, 118, 211, .35); }
+  .brand-name { font-weight: 800; color: var(--navy); font-size: 15px; letter-spacing: 1.6px; text-transform: uppercase; }
+  .brand-sub { color: var(--muted); font-size: 12.5px; }
+  .subtitle { color: var(--muted); margin: 6px 0 22px; font-size: 15.5px; }
+  .chip-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 22px; }
+  .chip { background: #eef6ff; color: var(--blue-dark); border: 1px solid #cfe6fb; border-radius: 999px; padding: 7px 16px; font-size: 13.5px; font-weight: 700; }
+  ul.rules { margin: 12px 0 24px 22px; line-height: 2; font-size: 15px; }
+  label { font-weight: 700; display: block; margin: 16px 0 7px; font-size: 14.5px; }
+  input[type=text], input[type=email] { width: 100%; padding: 13px 15px; border: 1.5px solid var(--border); border-radius: 10px; font-size: 16px; transition: border .15s, box-shadow .15s; }
+  input:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 4px rgba(1, 118, 211, .12); }
+  .btn { background: linear-gradient(135deg, var(--blue), var(--blue-dark)); color: #fff; border: none; border-radius: 10px; padding: 14px 28px; font-size: 16px; font-weight: 700; cursor: pointer; transition: transform .12s, box-shadow .12s; box-shadow: 0 4px 14px rgba(1, 118, 211, .3); }
+  .btn:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(1, 118, 211, .4); }
+  .btn.secondary { background: #fff; color: var(--navy); border: 1.5px solid var(--border); box-shadow: none; }
+  .btn.secondary:hover { border-color: var(--blue); box-shadow: none; }
+  .btn.danger { background: linear-gradient(135deg, #d93025, var(--red)); box-shadow: 0 4px 14px rgba(186, 5, 23, .3); }
+  .btn:disabled { opacity: .45; cursor: not-allowed; transform: none; box-shadow: none; }
   .hidden { display: none !important; }
 
   /* Test header */
-  .test-header { position: sticky; top: 0; z-index: 10; background: var(--dark); color: #fff; border-radius: 0 0 12px 12px; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
-  .timer { font-size: 26px; font-weight: 700; font-variant-numeric: tabular-nums; background: rgba(255,255,255,.12); padding: 6px 16px; border-radius: 8px; }
+  .test-header { position: sticky; top: 12px; z-index: 10; background: linear-gradient(135deg, var(--navy), #0b4a8f); color: #fff; border-radius: 16px; padding: 16px 22px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; box-shadow: var(--shadow); }
+  .timer { font-size: 27px; font-weight: 800; font-variant-numeric: tabular-nums; background: rgba(255,255,255,.14); padding: 7px 18px; border-radius: 12px; letter-spacing: 1px; }
   .timer.warning { background: var(--red); animation: pulse 1s infinite; }
-  @keyframes pulse { 50% { opacity: .65; } }
+  @keyframes pulse { 50% { opacity: .6; } }
+  .progress-wrap { background: #d9e4f2; border-radius: 999px; height: 8px; margin: 14px 2px 18px; overflow: hidden; }
+  .progress-bar { background: linear-gradient(90deg, var(--blue), #2ea8ff); height: 100%; width: 0; border-radius: 999px; transition: width .3s; }
 
-  .qnum { color: var(--blue); font-weight: 700; font-size: 14px; margin-bottom: 8px; }
-  .qtext { font-size: 19px; font-weight: 600; line-height: 1.5; margin-bottom: 18px; }
-  .option { display: flex; align-items: flex-start; gap: 12px; border: 2px solid var(--border); border-radius: 10px; padding: 14px 16px; margin-bottom: 10px; cursor: pointer; font-size: 16px; line-height: 1.4; transition: all .12s; }
-  .option:hover { border-color: var(--blue); background: #f0f7ff; }
-  .option.selected { border-color: var(--blue); background: #e6f2fc; font-weight: 600; }
-  .option input { margin-top: 3px; accent-color: var(--blue); }
+  .qnum { color: var(--blue); font-weight: 800; font-size: 13.5px; letter-spacing: 1.2px; text-transform: uppercase; margin-bottom: 10px; }
+  .qtext { font-size: 20px; font-weight: 700; line-height: 1.55; margin-bottom: 22px; color: var(--navy); }
+  .option { display: flex; align-items: center; gap: 14px; border: 2px solid var(--border); border-radius: 12px; padding: 15px 18px; margin-bottom: 11px; cursor: pointer; font-size: 16px; line-height: 1.45; transition: all .13s; background: #fff; }
+  .option:hover { border-color: var(--blue); background: #f4faff; transform: translateX(3px); }
+  .option.selected { border-color: var(--blue); background: #e9f4fd; font-weight: 700; box-shadow: 0 2px 10px rgba(1, 118, 211, .14); }
+  .opt-letter { flex-shrink: 0; width: 34px; height: 34px; border-radius: 10px; background: #eef3fa; color: var(--navy); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 15px; transition: all .13s; }
+  .option.selected .opt-letter { background: var(--blue); color: #fff; }
 
-  .nav-row { display: flex; justify-content: space-between; margin-top: 20px; gap: 10px; flex-wrap: wrap; }
-  .palette { display: grid; grid-template-columns: repeat(auto-fill, minmax(42px, 1fr)); gap: 8px; margin-top: 16px; }
-  .palette button { padding: 10px 0; border: 1px solid var(--border); border-radius: 8px; background: #fff; cursor: pointer; font-weight: 600; font-size: 14px; }
+  .nav-row { display: flex; justify-content: space-between; margin-top: 24px; gap: 10px; flex-wrap: wrap; }
+  .palette-title { margin-top: 26px; font-size: 13px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); }
+  .palette { display: grid; grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); gap: 8px; margin-top: 10px; }
+  .palette button { padding: 11px 0; border: 1.5px solid var(--border); border-radius: 10px; background: #fff; cursor: pointer; font-weight: 700; font-size: 14px; color: var(--text); transition: all .12s; }
+  .palette button:hover { border-color: var(--blue); }
   .palette button.answered { background: var(--green); color: #fff; border-color: var(--green); }
-  .palette button.current { outline: 3px solid var(--blue); }
-  .progress-text { margin-top: 14px; color: #5c5c5c; font-size: 14px; }
+  .palette button.current { outline: 3px solid rgba(1, 118, 211, .55); outline-offset: 1px; }
+  .progress-text { margin-top: 16px; color: var(--muted); font-size: 14px; font-weight: 600; }
 
   /* Result */
-  .score-big { font-size: 56px; font-weight: 800; color: var(--dark); margin: 10px 0; }
-  .badge { display: inline-block; padding: 8px 20px; border-radius: 999px; font-weight: 700; font-size: 18px; color: #fff; }
-  .badge.pass { background: var(--green); } .badge.fail { background: var(--red); }
-  .result-table { width: 100%; border-collapse: collapse; margin-top: 20px; }
-  .result-table td { padding: 10px 8px; border-bottom: 1px solid var(--border); font-size: 15px; }
-  .result-table td:first-child { color: #5c5c5c; }
-  .result-table td:last-child { font-weight: 600; text-align: right; }
-  .locked-note { background: #fef1ee; border: 1px solid var(--red); color: var(--red); border-radius: 8px; padding: 14px; margin-top: 18px; font-weight: 600; text-align: center; }
-  .screenshot-note { background: #f0f7ff; border: 1px solid var(--blue); border-radius: 8px; padding: 14px; margin-top: 14px; text-align: center; color: var(--dark); font-weight: 600; }
+  .score-ring { width: 190px; height: 190px; border-radius: 50%; margin: 22px auto 8px; display: flex; align-items: center; justify-content: center; position: relative; }
+  .score-ring .inner { width: 152px; height: 152px; border-radius: 50%; background: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .score-pct { font-size: 42px; font-weight: 800; color: var(--navy); line-height: 1; }
+  .score-frac { font-size: 14.5px; color: var(--muted); font-weight: 700; margin-top: 5px; }
+  .badge { display: inline-block; padding: 9px 26px; border-radius: 999px; font-weight: 800; font-size: 18px; color: #fff; letter-spacing: 1px; }
+  .badge.pass { background: linear-gradient(135deg, #35a45c, var(--green)); box-shadow: 0 4px 14px rgba(46, 132, 74, .35); }
+  .badge.fail { background: linear-gradient(135deg, #d93025, var(--red)); box-shadow: 0 4px 14px rgba(186, 5, 23, .35); }
+  .result-table { width: 100%; border-collapse: collapse; margin-top: 24px; text-align: left; }
+  .result-table td { padding: 11px 8px; border-bottom: 1px solid var(--border); font-size: 15px; }
+  .result-table td:first-child { color: var(--muted); font-weight: 600; }
+  .result-table td:last-child { font-weight: 700; text-align: right; color: var(--navy); }
+  .code-box { margin-top: 22px; background: #0b2647; border-radius: 14px; padding: 18px; text-align: left; }
+  .code-box .code-title { color: #8ab8e8; font-size: 12.5px; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; margin-bottom: 10px; }
+  .code-box code { display: block; color: #d8ecff; font-family: ui-monospace, Menlo, monospace; font-size: 12.5px; word-break: break-all; line-height: 1.6; max-height: 110px; overflow-y: auto; }
+  .copy-btn { margin-top: 12px; background: var(--blue); color: #fff; border: none; border-radius: 8px; padding: 10px 20px; font-weight: 700; font-size: 14px; cursor: pointer; }
+  .copy-btn:hover { background: var(--blue-dark); }
+  .note { border-radius: 12px; padding: 15px; margin-top: 14px; font-weight: 600; text-align: center; font-size: 14.5px; }
+  .note.info { background: #eef6ff; border: 1px solid #cfe6fb; color: var(--blue-dark); }
+  .note.lock { background: #fdf0ef; border: 1px solid #f3b8b5; color: var(--red); }
+  footer { text-align: center; color: var(--muted); font-size: 12.5px; margin-top: 26px; }
 </style>
 </head>
 <body>
@@ -63,25 +89,36 @@
 
   <!-- START SCREEN -->
   <div id="screen-start" class="card">
-    <div class="brand">Cloudsheer Consulting</div>
-    <h1>Salesforce Administrator Test</h1>
-    <p class="subtitle">Online Assessment — 60 Questions · 60 Minutes</p>
-    <strong>Instructions — please read carefully:</strong>
+    <div class="brand-row">
+      <div class="brand-mark">☁️</div>
+      <div>
+        <div class="brand-name">Cloudsheer Consulting</div>
+        <div class="brand-sub">Assessment Portal</div>
+      </div>
+    </div>
+    <h1>Salesforce Administrator Assessment</h1>
+    <p class="subtitle">Official recruitment test — read the instructions carefully before you begin.</p>
+    <div class="chip-row">
+      <span class="chip">📝 60 Questions</span>
+      <span class="chip">⏱ 60 Minutes</span>
+      <span class="chip">🎯 Pass: 65%</span>
+      <span class="chip">🚫 No negative marking</span>
+    </div>
+    <strong>Instructions:</strong>
     <ul class="rules">
-      <li>You have <strong>60 minutes</strong> to answer <strong>60 multiple-choice questions</strong>.</li>
-      <li>Each question has one correct answer. There is <strong>no negative marking</strong>.</li>
+      <li>Each question has <strong>one correct answer</strong>.</li>
       <li>The timer keeps running even if you refresh or close the page — it <strong>cannot be paused or reset</strong>.</li>
       <li>When time is over, the test <strong>locks automatically</strong> and your answers are submitted.</li>
       <li>You can attempt this test <strong>only once</strong> on this device.</li>
-      <li>Pass mark: <strong>65% (39 out of 60)</strong>.</li>
-      <li>When you finish, <strong>take a screenshot of your result</strong> and send it to the recruiter.</li>
+      <li>Do not switch tabs or windows — <strong>tab switches are recorded</strong> and shown in your result.</li>
+      <li>When you finish, send the <strong>Result Code</strong> and a <strong>screenshot</strong> of your result to the recruiter.</li>
     </ul>
     <label for="cand-name">Your full name *</label>
     <input type="text" id="cand-name" placeholder="e.g. Rahul Kumar" autocomplete="name">
     <label for="cand-email">Your email address *</label>
     <input type="email" id="cand-email" placeholder="e.g. rahul@example.com" autocomplete="email">
-    <p id="start-error" class="hidden" style="color:var(--red); margin-top:10px; font-weight:600;">Please enter your name and a valid email address.</p>
-    <div style="margin-top:22px;">
+    <p id="start-error" class="hidden" style="color:var(--red); margin-top:12px; font-weight:700;">Please enter your name and a valid email address.</p>
+    <div style="margin-top:26px;">
       <button class="btn" id="btn-start">Start Test — the 60-minute timer begins immediately</button>
     </div>
   </div>
@@ -90,11 +127,12 @@
   <div id="screen-test" class="hidden">
     <div class="test-header">
       <div>
-        <div style="font-size:13px; opacity:.8;">Salesforce Admin Test</div>
-        <div id="test-cand" style="font-weight:600;"></div>
+        <div style="font-size:12.5px; opacity:.75; letter-spacing:1px; text-transform:uppercase; font-weight:700;">Salesforce Admin Assessment</div>
+        <div id="test-cand" style="font-weight:700; font-size:16px; margin-top:2px;"></div>
       </div>
       <div class="timer" id="timer">60:00</div>
     </div>
+    <div class="progress-wrap"><div class="progress-bar" id="progress-bar"></div></div>
     <div class="card">
       <div class="qnum" id="q-num"></div>
       <div class="qtext" id="q-text"></div>
@@ -105,6 +143,7 @@
         <button class="btn danger" id="btn-submit">Submit Test</button>
       </div>
       <div class="progress-text" id="progress-text"></div>
+      <div class="palette-title">Question Navigator</div>
       <div class="palette" id="palette"></div>
     </div>
   </div>
@@ -112,16 +151,32 @@
   <!-- RESULT SCREEN -->
   <div id="screen-result" class="hidden">
     <div class="card" style="text-align:center;">
-      <div class="brand">Cloudsheer Consulting</div>
-      <h1>Test Result</h1>
+      <div class="brand-row" style="justify-content:center;">
+        <div class="brand-mark">☁️</div>
+        <div style="text-align:left;">
+          <div class="brand-name">Cloudsheer Consulting</div>
+          <div class="brand-sub">Assessment Result</div>
+        </div>
+      </div>
       <div id="result-badge"></div>
-      <div class="score-big" id="result-score"></div>
+      <div class="score-ring" id="score-ring">
+        <div class="inner">
+          <div class="score-pct" id="result-pct"></div>
+          <div class="score-frac" id="result-frac"></div>
+        </div>
+      </div>
       <table class="result-table" id="result-table"></table>
-      <div class="screenshot-note">📸 Please take a screenshot of this page and send it to the recruiter.</div>
-      <div class="locked-note">🔒 This test is now locked. It cannot be taken again on this device.</div>
+      <div class="code-box">
+        <div class="code-title">🔑 Your Result Code — copy and send this to the recruiter</div>
+        <code id="result-code"></code>
+        <button class="copy-btn" id="btn-copy">Copy Result Code</button>
+      </div>
+      <div class="note info">📸 Also take a screenshot of this page and send it together with the code.</div>
+      <div class="note lock">🔒 This test is now locked and cannot be taken again on this device.</div>
     </div>
   </div>
 
+  <footer>© Cloudsheer Consulting — Assessment Portal</footer>
 </div>
 
 <script src="questions.js"></script>
@@ -130,6 +185,7 @@
   const DURATION_MS = 60 * 60 * 1000; // 60 minutes
   const PASS_PERCENT = 65;
   const KEY = 'cloudsheer_sfadmin_test_v1';
+  const SIGN_SALT = 'cloudsheer-verify-2026';
 
   const $ = (id) => document.getElementById(id);
   let state = load();
@@ -155,7 +211,7 @@
       name: name, email: email,
       startedAt: Date.now(), endAt: Date.now() + DURATION_MS,
       answers: Array(QUESTIONS.length).fill(null),
-      tabSwitches: 0, completed: false, result: null
+      tabSwitches: 0, completed: false, result: null, code: null
     };
     save();
     beginTest();
@@ -187,21 +243,23 @@
     const box = $('q-options');
     box.innerHTML = '';
     q.options.forEach(function (opt, i) {
-      const label = document.createElement('label');
-      label.className = 'option' + (state.answers[current] === i ? ' selected' : '');
-      const radio = document.createElement('input');
-      radio.type = 'radio'; radio.name = 'opt'; radio.checked = state.answers[current] === i;
-      radio.addEventListener('change', function () {
-        state.answers[current] = i; save(); render(); updatePalette();
+      const div = document.createElement('div');
+      div.className = 'option' + (state.answers[current] === i ? ' selected' : '');
+      const letter = document.createElement('span');
+      letter.className = 'opt-letter';
+      letter.textContent = String.fromCharCode(65 + i);
+      div.appendChild(letter);
+      div.appendChild(document.createTextNode(opt));
+      div.addEventListener('click', function () {
+        state.answers[current] = i; save(); render();
       });
-      label.appendChild(radio);
-      label.appendChild(document.createTextNode(String.fromCharCode(65 + i) + '. ' + opt));
-      box.appendChild(label);
+      box.appendChild(div);
     });
     $('btn-prev').disabled = current === 0;
     $('btn-next').disabled = current === QUESTIONS.length - 1;
     const answered = state.answers.filter(a => a !== null).length;
     $('progress-text').textContent = answered + ' of ' + QUESTIONS.length + ' questions answered';
+    $('progress-bar').style.width = Math.round((answered / QUESTIONS.length) * 100) + '%';
     updatePalette();
   }
 
@@ -253,20 +311,33 @@
     return correct;
   }
 
+  async function makeResultCode(r) {
+    const payload = JSON.stringify({
+      n: state.name, e: state.email, c: r.correct, t: r.total, p: r.percent,
+      a: r.answered, m: r.usedMinutes, s: r.usedSeconds, x: r.tabSwitches,
+      d: r.finishedAt, o: r.timedOut ? 1 : 0
+    });
+    const b64 = btoa(unescape(encodeURIComponent(payload)));
+    const sig = (await sha256(SIGN_SALT + '|' + payload)).slice(0, 16);
+    return b64 + '.' + sig;
+  }
+
   async function finish(timedOut) {
     if (timerInterval) clearInterval(timerInterval);
     if (state.completed) { showResult(); return; }
     const correct = await computeScore();
     const answered = state.answers.filter(a => a !== null).length;
     const usedMs = Math.min(Date.now() - state.startedAt, DURATION_MS);
-    state.completed = true;
-    state.result = {
+    const r = {
       correct: correct, total: QUESTIONS.length, answered: answered,
       percent: Math.round((correct / QUESTIONS.length) * 100),
       timedOut: !!timedOut,
       usedMinutes: Math.floor(usedMs / 60000), usedSeconds: Math.floor((usedMs % 60000) / 1000),
       finishedAt: new Date().toLocaleString(), tabSwitches: state.tabSwitches
     };
+    state.completed = true;
+    state.result = r;
+    state.code = await makeResultCode(r);
     save();
     showResult();
   }
@@ -276,7 +347,10 @@
     show('screen-result');
     const pass = r.percent >= PASS_PERCENT;
     $('result-badge').innerHTML = '<span class="badge ' + (pass ? 'pass">PASS' : 'fail">FAIL') + '</span>';
-    $('result-score').textContent = r.correct + ' / ' + r.total + '  (' + r.percent + '%)';
+    const ringColor = pass ? 'var(--green)' : 'var(--red)';
+    $('score-ring').style.background = 'conic-gradient(' + ringColor + ' ' + (r.percent * 3.6) + 'deg, #e4ebf5 0deg)';
+    $('result-pct').textContent = r.percent + '%';
+    $('result-frac').textContent = r.correct + ' / ' + r.total + ' correct';
     $('result-table').innerHTML =
       row('Candidate', esc(state.name)) +
       row('Email', esc(state.email)) +
@@ -286,6 +360,13 @@
       row('Time used', r.usedMinutes + ' min ' + r.usedSeconds + ' sec' + (r.timedOut ? ' — time expired, auto-submitted' : '')) +
       row('Tab switches during test', r.tabSwitches) +
       row('Completed at', r.finishedAt);
+    $('result-code').textContent = state.code || '(code unavailable)';
+    $('btn-copy').addEventListener('click', function () {
+      navigator.clipboard.writeText(state.code).then(function () {
+        $('btn-copy').textContent = '✓ Copied!';
+        setTimeout(function () { $('btn-copy').textContent = 'Copy Result Code'; }, 2000);
+      });
+    });
   }
   function row(k, v) { return '<tr><td>' + k + '</td><td>' + v + '</td></tr>'; }
   function esc(s) { const d = document.createElement('div'); d.textContent = s; return d.innerHTML; }

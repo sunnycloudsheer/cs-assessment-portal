@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Result Verification — Cloudsheer</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔑</text></svg>">
+<style>
+  :root {
+    --blue: #0176d3; --blue-dark: #014486; --navy: #032d60; --green: #2e844a;
+    --red: #ba0517; --border: #dde4ee; --text: #16325c; --muted: #64748b;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+  body { background: linear-gradient(160deg, #eaf2fc, #f4f7fb); min-height: 100vh; color: var(--text); }
+  .container { max-width: 680px; margin: 0 auto; padding: 40px 16px; }
+  .card { background: #fff; border: 1px solid var(--border); border-radius: 18px; padding: 32px; box-shadow: 0 8px 30px rgba(3,45,96,.10); }
+  h1 { color: var(--navy); font-size: 24px; margin-bottom: 6px; }
+  .sub { color: var(--muted); margin-bottom: 22px; font-size: 15px; }
+  textarea { width: 100%; min-height: 120px; padding: 14px; border: 1.5px solid var(--border); border-radius: 10px; font-family: ui-monospace, Menlo, monospace; font-size: 13px; resize: vertical; }
+  textarea:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 4px rgba(1,118,211,.12); }
+  .btn { margin-top: 14px; background: linear-gradient(135deg, var(--blue), var(--blue-dark)); color: #fff; border: none; border-radius: 10px; padding: 13px 26px; font-size: 16px; font-weight: 700; cursor: pointer; }
+  .btn:hover { opacity: .92; }
+  .badge { display: inline-block; padding: 8px 22px; border-radius: 999px; font-weight: 800; font-size: 16px; color: #fff; margin-top: 22px; }
+  .badge.pass { background: var(--green); } .badge.fail { background: var(--red); }
+  .valid { margin-top: 14px; padding: 12px; border-radius: 10px; font-weight: 700; text-align: center; }
+  .valid.ok { background: #eaf6ee; border: 1px solid #bfe3cb; color: var(--green); }
+  .valid.bad { background: #fdf0ef; border: 1px solid #f3b8b5; color: var(--red); }
+  table { width: 100%; border-collapse: collapse; margin-top: 18px; }
+  td { padding: 10px 8px; border-bottom: 1px solid var(--border); font-size: 15px; }
+  td:first-child { color: var(--muted); font-weight: 600; }
+  td:last-child { font-weight: 700; text-align: right; color: var(--navy); }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="card">
+    <h1>🔑 Result Verification</h1>
+    <p class="sub">Recruiter use only. Paste the candidate's Result Code below to see and verify their score.</p>
+    <textarea id="code-input" placeholder="Paste the Result Code here..."></textarea>
+    <button class="btn" id="btn-verify">Verify Result</button>
+    <div id="output" class="hidden">
+      <div id="valid-box" class="valid"></div>
+      <div style="text-align:center;"><span id="badge"></span></div>
+      <table id="result-table"></table>
+    </div>
+    <div id="error" class="valid bad hidden" style="margin-top:18px;">❌ This code is not readable. Please check that the full code was copied.</div>
+  </div>
+</div>
+<script>
+(function () {
+  const SIGN_SALT = 'cloudsheer-verify-2026';
+  const PASS_PERCENT = 65;
+  const $ = (id) => document.getElementById(id);
+
+  async function sha256(text) {
+    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+    return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+  }
+
+  $('btn-verify').addEventListener('click', async function () {
+    $('output').classList.add('hidden');
+    $('error').classList.add('hidden');
+    const code = $('code-input').value.trim();
+    try {
+      const dot = code.lastIndexOf('.');
+      if (dot < 0) throw new Error('bad');
+      const b64 = code.slice(0, dot), sig = code.slice(dot + 1);
+      const payload = decodeURIComponent(escape(atob(b64)));
+      const expected = (await sha256(SIGN_SALT + '|' + payload)).slice(0, 16);
+      const r = JSON.parse(payload);
+      const genuine = expected === sig;
+
+      $('valid-box').className = 'valid ' + (genuine ? 'ok' : 'bad');
+      $('valid-box').textContent = genuine
+        ? '✅ Code is GENUINE — this result was produced by the test.'
+        : '⚠️ WARNING: signature does not match — this code may have been modified!';
+      const pass = r.p >= PASS_PERCENT;
+      $('badge').className = 'badge ' + (pass ? 'pass' : 'fail');
+      $('badge').textContent = pass ? 'PASS — ' + r.p + '%' : 'FAIL — ' + r.p + '%';
+      $('result-table').innerHTML =
+        row('Candidate', esc(r.n)) + row('Email', esc(r.e)) +
+        row('Score', r.c + ' / ' + r.t + ' (' + r.p + '%)') +
+        row('Questions answered', r.a + ' of ' + r.t) +
+        row('Time used', r.m + ' min ' + r.s + ' sec' + (r.o ? ' — time expired, auto-submitted' : '')) +
+        row('Tab switches during test', r.x) +
+        row('Completed at', esc(String(r.d)));
+      $('output').classList.remove('hidden');
+    } catch (e) {
+      $('error').classList.remove('hidden');
+    }
+  });
+  function row(k, v) { return '<tr><td>' + k + '</td><td>' + v + '</td></tr>'; }
+  function esc(s) { const d = document.createElement('div'); d.textContent = s == null ? '' : String(s); return d.innerHTML; }
+})();
+</script>
+</body>
+</html>
