@@ -5,8 +5,8 @@ const QUESTIONS = [
     "q": "A user is leaving the company today but is in the middle of a work handover. What should you do FIRST so they cannot log in but everything else stays untouched?",
     "options": [
       "Delete the user",
-      "Change the org password",
-      "Hide all tabs",
+      "Reset the user's password",
+      "Remove the user's profile",
       "Freeze the user"
     ]
   },
@@ -15,17 +15,17 @@ const QUESTIONS = [
     "options": [
       "Give them the same profile as the other sales reps",
       "Let them share a login with a colleague",
-      "Give them no profile",
+      "Create a new profile from scratch for them",
       "Give them the System Administrator profile"
     ]
   },
   {
     "q": "A user gets the error \"You do not have permission to edit this field\" on one field only. What should you check?",
     "options": [
-      "The user's internet speed",
+      "A sharing rule on the object",
       "Field-Level Security for that field",
-      "The dashboard colors",
-      "The company address"
+      "The org-wide default for the object",
+      "The user's role in the hierarchy"
     ]
   },
   {
@@ -40,9 +40,9 @@ const QUESTIONS = [
   {
     "q": "Two part-time employees ask to share one Salesforce login to save money. What do you tell them?",
     "options": [
-      "Only allowed on Fridays",
-      "Only if they have the same name",
-      "Good idea, it saves a license",
+      "Yes, if an admin approves it in Setup",
+      "Yes, if they use two-factor login",
+      "Yes, if they log in at different times",
       "Not allowed — every person must have their own user account"
     ]
   },
@@ -50,71 +50,71 @@ const QUESTIONS = [
     "q": "Org-Wide Default for Accounts is Private. Which setting makes records visible to managers ABOVE the owner in the role hierarchy?",
     "options": [
       "Grant Access Using Hierarchies",
-      "Recycle Bin",
-      "Global Search",
-      "Chatter"
+      "Manual sharing",
+      "Public Groups",
+      "Field-Level Security"
     ]
   },
   {
     "q": "Company policy: users must be logged out automatically after 2 hours of no activity. Where do you set this?",
     "options": [
-      "Page Layout",
-      "The user's phone",
+      "Password Policies",
+      "Login IP Ranges",
       "Session Settings (session timeout)",
-      "Report filters"
+      "Login Hours on the profile"
     ]
   },
   {
     "q": "A traveling user suddenly gets asked for a verification code when logging in from a hotel. Why?",
     "options": [
       "Salesforce detected a login from a new device or location",
-      "The org is full",
-      "Their license expired",
-      "They typed too fast"
+      "Their profile was changed by an admin",
+      "Their password expired",
+      "Their session timed out"
     ]
   },
   {
     "q": "Only ONE support user should be able to delete Cases; others with the same profile should not. Best approach?",
     "options": [
       "Change the profile for everyone",
-      "Delete the Cases tab",
-      "Tell everyone the admin password",
+      "Add a sharing rule for Cases",
+      "Create a new role for that user",
       "A permission set with Delete on Cases, assigned to that one user"
     ]
   },
   {
     "q": "What is the safest way to check what a new profile can really see and do?",
     "options": [
-      "Read the profile name",
-      "Check the company website",
+      "Read the profile's description",
+      "Check how many users have the profile",
       "Log in as a test user with that profile in a sandbox",
-      "Ask the users to guess"
+      "Assign it to a real user in production"
     ]
   },
   {
     "q": "Users must change their password every 90 days. Which setting controls this?",
     "options": [
-      "The email signature",
+      "Two-factor authentication settings",
       "Password expiration in the password policies",
-      "Dashboard refresh",
-      "Login Flow colors"
+      "Session timeout settings",
+      "Login Hours"
     ]
   },
   {
     "q": "You want to see when and from which IP address each user logged in. Where do you look?",
     "options": [
       "Login History",
-      "The Recycle Bin",
-      "Price Books",
-      "Campaign history"
+      "Setup Audit Trail",
+      "Field History Tracking",
+      "Session Settings"
     ]
   },
   {
     "q": "What can a permission set do that makes it different from a profile?",
     "options": [
       "It replaces the profile completely",
-      "It changes the org's logo",
-      "It deletes old records",
+      "It can remove permissions granted by the profile",
+      "It controls record sharing between users",
       "It can only ADD permissions on top of the profile, never remove them"
     ]
   },
@@ -122,27 +122,27 @@ const QUESTIONS = [
     "q": "Support agents say they cannot see the Cases tab at all. What should you check?",
     "options": [
       "Tab visibility settings on their profile",
-      "The company holiday calendar",
-      "The logo size",
-      "The office WiFi"
+      "Case assignment rules",
+      "The Cases page layout",
+      "The org-wide default for Cases"
     ]
   },
   {
     "q": "Before importing 10,000 contacts from a file, what should a careful admin do first?",
     "options": [
-      "Import immediately",
+      "Import first and clean the data later",
       "Clean and check the data in the file",
-      "Email the file to everyone",
-      "Print the file"
+      "Skip the field mapping step",
+      "Empty the Recycle Bin first"
     ]
   },
   {
     "q": "A bad import created 5,000 wrong leads. What is the quickest way to remove them all?",
     "options": [
-      "Hide the Leads tab",
+      "Change their lead status to Closed",
       "Delete them one by one",
       "Mass Delete Records in Setup",
-      "Rename the leads"
+      "Transfer them to another user"
     ]
   },
   {
@@ -176,53 +176,53 @@ const QUESTIONS = [
     "q": "Before making a big, risky data change, what should an admin always do?",
     "options": [
       "Export a backup of the data first",
-      "Refresh the dashboard",
-      "Log out and back in",
-      "Clear the Recycle Bin"
+      "Deactivate all users first",
+      "Empty the Recycle Bin to free space",
+      "Turn off field history tracking"
     ]
   },
   {
     "q": "A user accidentally changed a field value yesterday and nobody remembers the old value. Where might you still find it?",
     "options": [
-      "In the Trash on their computer",
-      "In the login history",
-      "In the dashboard",
+      "In the Recycle Bin",
+      "In the record's activity timeline",
+      "In the Setup Audit Trail",
       "In Field History tracking on that record, if it was enabled"
     ]
   },
   {
     "q": "Your file has company names and person names in each row. What can the Data Import Wizard create from it in one run?",
     "options": [
-      "Only Reports",
-      "User licenses",
+      "Leads and Opportunities",
+      "Cases and Contracts",
       "Accounts and Contacts together",
-      "Only Dashboards"
+      "Only Accounts, not Contacts"
     ]
   },
   {
     "q": "Where do you check how much data and file storage your org is using?",
     "options": [
-      "The AppExchange",
+      "The Data Import Wizard",
       "Storage Usage in Setup",
-      "The home page banner",
-      "A candidate's resume"
+      "Login History",
+      "The Setup Audit Trail"
     ]
   },
   {
     "q": "Users type phone numbers in many different formats. How can you force one clean format?",
     "options": [
       "A validation rule that checks the format",
-      "A bigger text box",
-      "A new tab",
-      "A dashboard"
+      "A formula field",
+      "Making the field required",
+      "Field history tracking"
     ]
   },
   {
     "q": "Two departments need DIFFERENT required fields on the same object. Which combination do you use?",
     "options": [
-      "Two Salesforce orgs",
-      "Two logos",
-      "Two admins",
+      "Two separate Salesforce orgs",
+      "Two permission sets",
+      "Two sharing rules",
       "Record types with different page layouts"
     ]
   },
@@ -230,35 +230,35 @@ const QUESTIONS = [
     "q": "You created a new custom field but users say they cannot see it. Which TWO things should you check?",
     "options": [
       "Field-Level Security and the page layout",
-      "The report name and folder",
-      "The user's chair and desk",
-      "The logo and the colors"
+      "Login hours and IP ranges",
+      "Validation rules and workflow rules",
+      "Sharing rules and the role hierarchy"
     ]
   },
   {
     "q": "You need a field that automatically shows First Name and Last Name joined together. Which field type?",
     "options": [
-      "Checkbox",
+      "Roll-up summary field",
       "Formula field",
-      "Phone field",
-      "Date field"
+      "Text field with a default value",
+      "Auto Number field"
     ]
   },
   {
     "q": "Which field type is best for storing a product price?",
     "options": [
-      "Date",
-      "Checkbox",
+      "Text Area",
+      "Percent",
       "Currency",
-      "Email"
+      "Auto Number"
     ]
   },
   {
     "q": "A picklist value is outdated but still appears on old records. What should you do with it?",
     "options": [
-      "Rename the object",
-      "Remove the picklist field",
-      "Delete all old records",
+      "Delete the picklist field",
+      "Hide the field with Field-Level Security",
+      "Delete the value from the picklist",
       "Deactivate the value instead of deleting it"
     ]
   },
@@ -266,7 +266,7 @@ const QUESTIONS = [
     "q": "In which relationship does the child record ALWAYS need a parent and inherit the parent's sharing?",
     "options": [
       "Master-Detail",
-      "Many-to-many with no parent",
+      "External lookup",
       "Hierarchical",
       "Lookup"
     ]
@@ -275,54 +275,54 @@ const QUESTIONS = [
     "q": "The Amount field must always be a whole number with no decimals. Where do you control this?",
     "options": [
       "The page layout",
-      "The user's keyboard",
+      "The field's default value",
       "The field's decimal places setting",
-      "The report filter"
+      "Field-Level Security"
     ]
   },
   {
     "q": "You want the SAME picklist values reused on several different objects. What do you create?",
     "options": [
       "A Global Picklist Value Set",
-      "A dashboard",
-      "Sixty separate picklists",
-      "A queue"
+      "A multi-select picklist",
+      "A dependent picklist",
+      "A formula field"
     ]
   },
   {
     "q": "A field is needed only for a system integration and should be invisible to all users. How do you do this?",
     "options": [
       "Delete the field",
-      "Rename it to 'ignore'",
-      "Make the text white",
+      "Make the field read-only",
+      "Remove it from the page layout",
       "Hide it from all profiles with Field-Level Security"
     ]
   },
   {
     "q": "Which field type automatically gives every record a sequential number like CASE-0001?",
     "options": [
-      "Formula",
-      "Checkbox",
+      "Roll-up summary",
+      "Text with a default value",
       "Auto Number",
-      "Currency"
+      "Formula"
     ]
   },
   {
     "q": "A welcome email must go out automatically every time a new Contact is created. Which tool do you use today?",
     "options": [
-      "A dashboard",
+      "A validation rule",
       "A record-triggered Flow",
-      "Manual emails",
-      "The Recycle Bin"
+      "A Screen Flow",
+      "An Auto-Response Rule"
     ]
   },
   {
     "q": "Every Monday at 8 AM, a task must be created for every open Case older than 7 days. Which tool?",
     "options": [
       "A scheduled Flow",
-      "A validation rule",
-      "A page layout",
-      "The import wizard"
+      "A record-triggered Flow",
+      "A Screen Flow",
+      "A validation rule"
     ]
   },
   {
@@ -338,34 +338,34 @@ const QUESTIONS = [
     "q": "New cases must go automatically to different queues depending on the product. Which feature?",
     "options": [
       "Case Assignment Rules",
-      "Login hours",
-      "Field history",
-      "Dashboard filters"
+      "Escalation Rules",
+      "Web-to-Case",
+      "Auto-Response Rules"
     ]
   },
   {
     "q": "Customers who email support should instantly receive a \"we received your case\" reply. Which feature?",
     "options": [
-      "Manual replies",
+      "Case Assignment Rules",
       "Auto-Response Rules",
-      "List views",
-      "Chatter posts"
+      "Email-to-Case",
+      "Escalation Rules"
     ]
   },
   {
     "q": "A flow failed last night and you received an error email. What is the FIRST thing to check?",
     "options": [
-      "The company logo",
-      "The office door",
+      "Login History",
+      "The Setup Audit Trail",
       "The error details in that email showing which flow element failed",
-      "The user's password"
+      "The list of paused flow interviews"
     ]
   },
   {
     "q": "Discounts over 30% need manager approval AND then CEO approval. What do you build?",
     "options": [
-      "A bigger discount field",
-      "A new tab",
+      "An escalation rule",
+      "A queue with two members",
       "Two validation rules",
       "An approval process with two steps"
     ]
@@ -374,18 +374,18 @@ const QUESTIONS = [
     "q": "Users must not move an Opportunity stage backwards (e.g. from Negotiation back to Prospecting). Which tool prevents this?",
     "options": [
       "A validation rule",
-      "A report",
-      "A list view",
-      "A dashboard"
+      "A page layout change",
+      "Field-Level Security",
+      "An approval process"
     ]
   },
   {
     "q": "A lead is fully qualified. What is the natural next step in Salesforce?",
     "options": [
       "Delete the lead",
-      "Freeze the lead",
+      "Change the lead owner",
       "Convert the lead",
-      "Export the lead"
+      "Clone the lead"
     ]
   },
   {
@@ -393,52 +393,52 @@ const QUESTIONS = [
     "options": [
       "Amount and Close Date",
       "Created Date and Owner",
-      "Phone and Email",
-      "Stage and Logo"
+      "Stage and Probability",
+      "Lead Source and Type"
     ]
   },
   {
     "q": "Premium customers must get a first response within 1 hour by contract. Which feature tracks this promise?",
     "options": [
-      "The Recycle Bin",
-      "A picklist",
-      "Login History",
+      "Case Escalation Rules",
+      "Omni-Channel routing",
+      "Case Assignment Rules",
       "Entitlements with milestones"
     ]
   },
   {
     "q": "Support agents want ready-made answer articles they can attach to cases. Which feature?",
     "options": [
-      "Data Loader",
-      "Login Flows",
+      "Chatter groups",
+      "Case comments",
       "Salesforce Knowledge",
-      "The Recycle Bin"
+      "Email templates"
     ]
   },
   {
     "q": "Customers want to chat live with a support agent from your website. Which feature?",
     "options": [
-      "Approval process",
+      "Salesforce Knowledge",
       "Chat (web chat with agents)",
-      "Weekly export",
-      "Field history"
+      "Email-to-Case",
+      "Web-to-Case"
     ]
   },
   {
     "q": "You want to show users a guided path of stages with tips at each stage on Opportunities. Which feature?",
     "options": [
       "Path",
-      "Recycle Bin",
-      "Data Loader",
-      "Login History"
+      "The Kanban view",
+      "Forecasting",
+      "The Stage History related list"
     ]
   },
   {
     "q": "You need to track which products a customer has ALREADY bought and currently owns. Which object?",
     "options": [
+      "Product",
       "Lead",
       "Campaign",
-      "Report",
       "Asset"
     ]
   },
@@ -446,35 +446,35 @@ const QUESTIONS = [
     "q": "An engineer, a manager and a rep all work the same deal, each with a defined role. Which feature supports this?",
     "options": [
       "Opportunity Teams",
-      "Login hours",
-      "Web-to-Lead",
-      "Chatter polls"
+      "Queues",
+      "Public Groups",
+      "Account Teams"
     ]
   },
   {
     "q": "A user's report shows only their own records but they need to see everyone's. What should they change?",
     "options": [
-      "Their password",
+      "The report's chart type",
       "The \"Show Me\" filter to All records",
-      "Their profile picture",
-      "The org logo"
+      "The dashboard running user",
+      "The report folder"
     ]
   },
   {
     "q": "A report must automatically show only records created in the current month, every month. What do you use?",
     "options": [
-      "A new object",
-      "Retype the dates daily",
+      "A bucket column",
+      "A cross filter",
       "A relative date filter like THIS MONTH",
-      "A validation rule"
+      "A report subscription"
     ]
   },
   {
     "q": "A dashboard must be visible to managers only. How do you control this?",
     "options": [
-      "Print it",
-      "Rename it",
-      "Email it secretly",
+      "Change the running user",
+      "Add a dashboard filter",
+      "Make it a dynamic dashboard",
       "Save it in a folder shared only with managers"
     ]
   },
@@ -482,63 +482,63 @@ const QUESTIONS = [
     "q": "You need a report of all Accounts that have NO Contacts at all. Which report feature finds them?",
     "options": [
       "A cross filter (Accounts without Contacts)",
-      "An approval process",
-      "A pie chart",
-      "A bigger font"
+      "A summary formula",
+      "A bucket column",
+      "A joined report"
     ]
   },
   {
     "q": "The team wants dashboard data refreshed automatically every morning. What do you set up?",
     "options": [
-      "A sticky note",
-      "An import job",
+      "A reporting snapshot",
+      "A scheduled Flow",
       "A scheduled dashboard refresh",
-      "A new profile"
+      "A dynamic dashboard"
     ]
   },
   {
     "q": "A manager wants the report results in Excel. What do you use?",
     "options": [
       "The report Export option",
-      "Retyping the data",
-      "A screenshot of page one only",
-      "The Recycle Bin"
+      "A dashboard component",
+      "A reporting snapshot",
+      "A shared report link"
     ]
   },
   {
     "q": "Which chart type best shows what share each product contributes to total sales?",
     "options": [
-      "A single number",
-      "A gauge",
-      "A table with no chart",
+      "Line chart",
+      "Gauge",
+      "Funnel chart",
       "Donut (pie) chart"
     ]
   },
   {
     "q": "A dashboard table should show only the TOP 10 accounts by revenue. What do you set on the source report?",
     "options": [
-      "Ask users to ignore the rest",
-      "A validation rule",
+      "A cross filter",
+      "Group the report by owner",
       "Sort by revenue and set a row limit",
-      "Delete the other accounts"
+      "A dashboard filter"
     ]
   },
   {
     "q": "Management wants to see how the TOTAL sales pipeline changed month by month over the year. Which feature stores those past values?",
     "options": [
-      "Web-to-Case",
+      "A scheduled dashboard refresh",
       "Reporting Snapshots",
-      "The Recycle Bin",
-      "Field-Level Security"
+      "Field History Tracking",
+      "Opportunity Stage History"
     ]
   },
   {
     "q": "In a dynamic dashboard, whose data does each viewer see?",
     "options": [
       "Their own — the dashboard runs as the person viewing it",
-      "Always the admin's data",
-      "Random data",
-      "Last year's data only"
+      "The dashboard creator's data",
+      "A fixed running user's data",
+      "The data of the last person who refreshed it"
     ]
   }
 ];

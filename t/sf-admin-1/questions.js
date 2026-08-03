@@ -1,12 +1,12 @@
-// Salesforce Admin Test — question bank (auto-generated, do not edit by hand)
+// Salesforce Admin Assessment — question bank (auto-generated, do not edit by hand)
 // Correct answers are stored as SHA-256 hashes and are not readable from this file.
 const QUESTIONS = [
   {
     "q": "A new sales user says she cannot see the Delete button on Accounts. What should you check first?",
     "options": [
-      "The company logo settings",
-      "The dashboard refresh time",
-      "The email templates",
+      "The sharing rules for Accounts",
+      "The role hierarchy",
+      "A validation rule on Accounts",
       "Her profile's object permissions for Accounts"
     ]
   },
@@ -14,9 +14,9 @@ const QUESTIONS = [
     "q": "A user can open a record but one field on it is read-only for him, while others can edit it. What is the most likely reason?",
     "options": [
       "Field-Level Security makes that field read-only for his profile",
-      "The record is in the Recycle Bin",
-      "The field is a Tab",
-      "His internet is slow"
+      "The role hierarchy blocks the field",
+      "A validation rule set the field to read-only",
+      "A sharing rule limits that field"
     ]
   },
   {
@@ -25,24 +25,24 @@ const QUESTIONS = [
       "Delete the user permanently",
       "Deactivate the user",
       "Give the login to a new employee",
-      "Change their name to 'Unknown'"
+      "Delete all records the user owns"
     ]
   },
   {
     "q": "A user gets the error \"Insufficient Privileges\" when clicking a record link. What is the most likely cause?",
     "options": [
-      "The record is too big",
-      "His keyboard is broken",
+      "The object's tab is hidden on his profile",
+      "His password has expired",
       "He does not have access to that record because of sharing settings",
-      "Salesforce is down"
+      "The record is locked by an approval process"
     ]
   },
   {
     "q": "A manager complains he cannot see the records owned by his team members. Which feature normally gives managers access to their team's records?",
     "options": [
-      "Report Subscription",
-      "AppExchange",
-      "Recycle Bin",
+      "Queues",
+      "Duplicate Rules",
+      "Permission Sets",
       "Role Hierarchy"
     ]
   },
@@ -50,71 +50,71 @@ const QUESTIONS = [
     "q": "Organization-Wide Default for Opportunity is set to Private, but the sales team wants all sales reps to see each other's opportunities. What should you create?",
     "options": [
       "A Sharing Rule",
-      "A Dashboard",
-      "A Validation Rule",
-      "A new Tab"
+      "A Field-Level Security change",
+      "A new Profile",
+      "A Permission Set"
     ]
   },
   {
     "q": "Only ONE user in a profile needs an extra permission (export reports). The others should not get it. What is the best solution?",
     "options": [
       "Edit the profile so everyone gets it",
-      "Ask the user to share another login",
+      "Move the user up in the role hierarchy",
       "Create a Permission Set and assign it to that one user",
-      "Create a new org"
+      "Create a sharing rule for that user"
     ]
   },
   {
     "q": "Two users have the same profile, but one can see more records than the other. What is the most likely reason?",
     "options": [
       "They are at different levels in the Role Hierarchy",
-      "Profiles randomly change access",
-      "One has a bigger monitor",
-      "One logged in earlier"
+      "Field-Level Security hides the records",
+      "Their page layouts are different",
+      "They have different Login IP Ranges"
     ]
   },
   {
     "q": "A user working from home cannot log in, but the same login works fine from the office. What should you check?",
     "options": [
-      "The office WiFi password",
-      "The dashboard colors",
-      "The user's page layout",
+      "Login Hours on the user's profile",
+      "The user's role assignment",
+      "The user's Multi-Factor Authentication app",
       "Login IP Ranges on the user's profile"
     ]
   },
   {
     "q": "A user is locked out after entering a wrong password too many times. What can the admin do?",
     "options": [
-      "Create a new company",
-      "Wait one month",
+      "Delete and re-create the user",
+      "Assign a new profile to the user",
       "Unlock the user and/or reset the password from Setup",
-      "Delete the user"
+      "Freeze the user record"
     ]
   },
   {
     "q": "The company wants every user to enter a code from a mobile app at login for extra safety. Which feature is this?",
     "options": [
-      "List View",
+      "Password Policies",
       "Multi-Factor Authentication (MFA)",
-      "Bucket Field",
-      "Roll-Up Summary"
+      "Single Sign-On (SSO)",
+      "Login IP Ranges"
     ]
   },
   {
     "q": "A user reports a strange problem you cannot reproduce. What is the best way to see exactly what the user sees?",
     "options": [
       "Log in as that user (with Login Access enabled)",
-      "Ask the user to email a drawing",
-      "Delete the user's records",
-      "Restart Salesforce servers"
+      "Check the Setup Audit Trail",
+      "Review the user's Login History",
+      "Reset the user's password"
     ]
   },
   {
     "q": "What does the 'Modify All Data' permission allow, and why should you give it carefully?",
     "options": [
-      "It only allows reading reports",
-      "It changes the logo",
-      "It lets users log in without a password",
+      "It only lets the user edit records they own",
+      "It lets the user manage other users' passwords",
+      "It only gives read access to all reports",
       "It lets the user view, edit, and delete ALL records in the org"
     ]
   },
@@ -122,35 +122,35 @@ const QUESTIONS = [
     "q": "Where do you set Login Hours so users can only log in during office time?",
     "options": [
       "On the Profile",
-      "On a Report",
-      "On the Home page",
-      "On the Dashboard"
+      "On the Role",
+      "On a Permission Set",
+      "On the User record"
     ]
   },
   {
     "q": "Users keep creating the same Account twice with slightly different names. Which feature helps stop this?",
     "options": [
-      "Report Subscriptions",
+      "Validation Rules",
       "Duplicate Rules",
-      "Tabs",
-      "Chatter"
+      "Assignment Rules",
+      "Workflow Rules"
     ]
   },
   {
     "q": "Sales reps are saving Opportunities without filling the Close Date properly (dates in the past). How can you stop this?",
     "options": [
-      "Delete the Opportunity object",
-      "Send a warning email every week",
+      "Remove Close Date from the page layout",
+      "Create a Workflow email alert",
       "Create a Validation Rule",
-      "Hide the Close Date field"
+      "Create an Approval Process"
     ]
   },
   {
     "q": "You need to import 30,000 leads from an Excel file using a simple tool inside Setup. Which tool do you use?",
     "options": [
-      "Process Builder",
-      "Chatter",
       "Schema Builder",
+      "Mass Transfer Records",
+      "Data Loader",
       "Data Import Wizard"
     ]
   },
@@ -158,63 +158,63 @@ const QUESTIONS = [
     "q": "You must load 2 million records into Salesforce. Which tool should you use?",
     "options": [
       "Data Loader",
-      "List View",
-      "AppExchange",
+      "Mass Transfer Records",
+      "The Data Export service",
       "Data Import Wizard"
     ]
   },
   {
     "q": "A user deleted an important Account by mistake yesterday. What should you do?",
     "options": [
-      "Type the account again from memory",
-      "Nothing — deleted records can never come back",
+      "Re-import it from the weekly Data Export",
+      "Restore it from the Setup Audit Trail",
       "Restore it from the Recycle Bin",
-      "Buy a new Salesforce license"
+      "Create the Account again manually"
     ]
   },
   {
     "q": "How long do deleted records stay in the Recycle Bin before they are gone?",
     "options": [
       "15 days",
-      "6 months",
-      "24 hours",
-      "Forever"
+      "7 days",
+      "30 days",
+      "90 days"
     ]
   },
   {
     "q": "Management asks for a weekly backup file of all Salesforce data. Which built-in feature do you use?",
     "options": [
-      "Chatter posts",
-      "Print all pages",
-      "Screenshot every record",
+      "Data Loader",
+      "The Recycle Bin",
+      "A Report Subscription",
       "The weekly Data Export service"
     ]
   },
   {
     "q": "You find two duplicate Account records for the same company, both with useful data. What is the best way to make them one record?",
     "options": [
-      "Rename one to 'Copy'",
-      "Export both to Excel and delete the org",
+      "Delete the older record",
+      "Link them with a Lookup field",
       "Use the Merge Accounts feature",
-      "Delete both and start again"
+      "Use a Duplicate Rule to combine them"
     ]
   },
   {
     "q": "Your manager asks: \"Who changed this Setup setting last week?\" Where can you check?",
     "options": [
-      "Campaign history",
+      "A Debug Log",
       "Setup Audit Trail",
-      "Recycle Bin",
-      "Price Book"
+      "Field History Tracking",
+      "Login History"
     ]
   },
   {
     "q": "Sales manager wants to see every change made to the Amount field on Opportunities. What should you turn on?",
     "options": [
       "Field History Tracking for that field",
-      "A new Tab",
-      "Web-to-Lead",
-      "A Queue"
+      "The Setup Audit Trail",
+      "A Validation Rule on Amount",
+      "A Roll-Up Summary field"
     ]
   },
   {
@@ -230,35 +230,35 @@ const QUESTIONS = [
     "q": "The Sales team and the Support team need different picklist values and different page layouts on the same object. What should you set up?",
     "options": [
       "Record Types",
-      "A Dashboard",
-      "Login Hours",
-      "Two separate Salesforce orgs"
+      "Field-Level Security",
+      "Two separate Salesforce orgs",
+      "Two Page Layouts only"
     ]
   },
   {
     "q": "Users say a record page is confusing — fields are in the wrong order and useless buttons are showing. What do you change?",
     "options": [
-      "The user's password",
+      "The Compact Layout",
       "The Page Layout",
-      "The Recycle Bin",
-      "The role hierarchy"
+      "The user's profile permissions",
+      "Field-Level Security"
     ]
   },
   {
     "q": "You created a custom object, but users cannot find it anywhere in the navigation menu. What is missing?",
     "options": [
       "A Sharing Rule",
-      "A Validation Rule",
+      "A Record Type",
       "A Tab for the object",
-      "A Campaign"
+      "A Page Layout"
     ]
   },
   {
     "q": "On a parent record, the boss wants to see the automatic COUNT and TOTAL of its child records (master-detail). Which field type do you create?",
     "options": [
-      "Phone field",
-      "Date field",
-      "Checkbox field",
+      "Auto Number field",
+      "Lookup field",
+      "Formula field",
       "Roll-Up Summary field"
     ]
   },
@@ -266,8 +266,8 @@ const QUESTIONS = [
     "q": "In a Master-Detail relationship, what happens to the child records when the parent record is deleted?",
     "options": [
       "They are deleted too",
-      "They are emailed to the admin",
-      "They become Accounts",
+      "They must be deleted first by the admin",
+      "They stay but lose the parent link",
       "Nothing happens"
     ]
   },
@@ -275,9 +275,9 @@ const QUESTIONS = [
     "q": "You want to connect two objects loosely, so the child record can exist even without a parent. Which relationship do you use?",
     "options": [
       "Master-Detail relationship",
-      "No relationship exists like this",
+      "Indirect Lookup relationship",
       "Lookup relationship",
-      "Roll-Up relationship"
+      "Hierarchical relationship"
     ]
   },
   {
@@ -292,45 +292,45 @@ const QUESTIONS = [
   {
     "q": "You need a field that automatically calculates a value from other fields, and users must not edit it. What do you create?",
     "options": [
-      "A required text field",
-      "A Queue",
-      "A Tab",
+      "A Roll-Up Summary field",
+      "A Workflow field update",
+      "A required Number field",
       "A Formula field"
     ]
   },
   {
     "q": "Users choose a State first, and the City picklist should then show only cities of that state. Which feature is this?",
     "options": [
-      "Data Loader",
-      "Report Subscription",
+      "A Validation Rule",
+      "A Formula field",
       "Dependent picklists (with a controlling field)",
-      "Roll-Up Summary"
+      "Record Types"
     ]
   },
   {
     "q": "You need a simple Yes/No field on a record. Which field type is best?",
     "options": [
-      "Time",
+      "Multi-Select Picklist",
       "Checkbox",
-      "Currency",
-      "Phone"
+      "Text field",
+      "Number field"
     ]
   },
   {
     "q": "A field must ALWAYS be filled in, no matter how the record is created (screen, import, or API). What is the best way?",
     "options": [
       "Make it required at the field level (universally required)",
-      "Make it bold on the page",
-      "Put it at the top of the layout",
-      "Send users a reminder email"
+      "Make it required on the page layout",
+      "Set the field as unique",
+      "Add help text to the field"
     ]
   },
   {
     "q": "You want to see all objects, fields, and relationships in one visual diagram. Which tool do you open?",
     "options": [
-      "Recycle Bin",
-      "Data Loader",
+      "Object Manager",
       "Report Builder",
+      "Data Loader",
       "Schema Builder"
     ]
   },
@@ -338,35 +338,35 @@ const QUESTIONS = [
     "q": "When an Opportunity is marked Closed Won, a thank-you email should go to the customer automatically. Which tool does Salesforce recommend for building this today?",
     "options": [
       "Flow",
-      "Chatter post",
-      "Data Loader",
-      "Manual emails by the admin"
+      "Process Builder",
+      "An Apex trigger",
+      "Workflow Rule"
     ]
   },
   {
     "q": "A discount above 20% must be approved by a manager before the record is updated. What should you build?",
     "options": [
-      "A Dashboard",
+      "A Validation Rule",
       "An Approval Process",
-      "A new Tab",
-      "A List View"
+      "An Escalation Rule",
+      "A Workflow Rule"
     ]
   },
   {
     "q": "New website leads should be shared in one common bucket that the whole sales team can pick from. What do you create?",
     "options": [
-      "A Formula field",
-      "A private report",
+      "A Role",
+      "A Public Group",
       "A Queue",
-      "A Sandbox"
+      "A Chatter Group"
     ]
   },
   {
     "q": "New leads should automatically go to the right salesperson based on their region. Which feature does this?",
     "options": [
-      "Login Hours",
-      "Merge tool",
-      "Recycle Bin",
+      "Escalation Rules",
+      "Duplicate Rules",
+      "Auto-Response Rules",
       "Lead Assignment Rules"
     ]
   },
@@ -374,27 +374,27 @@ const QUESTIONS = [
     "q": "Support cases that stay unanswered for more than 4 hours should automatically alert the manager. Which feature does this?",
     "options": [
       "Escalation Rules",
-      "Schema Builder",
-      "Data Export",
-      "Bucket fields"
+      "A Validation Rule",
+      "Auto-Response Rules",
+      "Case Assignment Rules"
     ]
   },
   {
     "q": "Your company website has a \"Contact Us\" form, and each submission should become a Lead in Salesforce automatically. Which feature is this?",
     "options": [
-      "Email templates",
-      "Products",
+      "Web-to-Case",
+      "Lead Assignment Rules",
       "Web-to-Lead",
-      "Login IP Ranges"
+      "Email-to-Case"
     ]
   },
   {
     "q": "Customer emails to support@company.com should automatically become Cases. Which feature is this?",
     "options": [
       "Email-to-Case",
-      "Chatter",
       "Web-to-Lead",
-      "Data Import Wizard"
+      "Web-to-Case",
+      "Case Assignment Rules"
     ]
   },
   {
@@ -409,36 +409,36 @@ const QUESTIONS = [
   {
     "q": "Your manager wants sales numbers grouped by Region (rows) AND by Quarter (columns) in one report. Which report format do you use?",
     "options": [
-      "Plain list",
-      "Joined text file",
+      "Tabular",
+      "Joined",
       "Matrix",
-      "Tabular"
+      "Summary"
     ]
   },
   {
     "q": "The CEO wants charts from several reports shown together on one page. What do you build?",
     "options": [
-      "A Sandbox",
+      "A List View",
       "A Dashboard",
-      "A Validation Rule",
-      "A Permission Set"
+      "A Joined Report",
+      "A Report Subscription"
     ]
   },
   {
     "q": "Two users open the same dashboard but see different numbers. What dashboard setting usually causes this?",
     "options": [
       "The running user (whose data access is used)",
-      "The screen brightness",
-      "The browser language",
-      "The dashboard name"
+      "The dashboard refresh schedule",
+      "The dashboard folder sharing",
+      "The report format"
     ]
   },
   {
     "q": "In a report, you want to group Deal amounts into 'Small', 'Medium', and 'Large' without creating a new field. What do you use?",
     "options": [
-      "A new profile",
-      "A Tab",
-      "An Approval Process",
+      "A Formula field on the object",
+      "A report filter",
+      "A Summary Formula",
       "A Bucket column/field"
     ]
   },
@@ -446,35 +446,35 @@ const QUESTIONS = [
     "q": "Your manager wants the sales report in his email inbox every Monday at 8 AM automatically. What do you set up?",
     "options": [
       "A Report Subscription",
-      "A reminder on your phone",
-      "A Queue",
-      "A Validation Rule"
+      "A Workflow email alert",
+      "A public List View",
+      "A Dashboard refresh email"
     ]
   },
   {
     "q": "What is the source of data for every dashboard component?",
     "options": [
-      "An email",
+      "A List View",
       "A report",
-      "A page layout",
-      "A profile"
+      "An imported Excel file",
+      "A custom object"
     ]
   },
   {
     "q": "What is the maximum number of components you can add to one dashboard?",
     "options": [
-      "100",
-      "5",
+      "25",
+      "10",
       "20",
-      "Unlimited"
+      "50"
     ]
   },
   {
     "q": "A user says: \"I need to see only MY open cases created this week, every day.\" What is the simplest thing to create for them?",
     "options": [
-      "A Sandbox",
-      "An Approval Process",
+      "A Sharing Rule",
       "A new custom object",
+      "A custom Page Layout",
       "A List View with filters"
     ]
   },
@@ -482,63 +482,63 @@ const QUESTIONS = [
     "q": "You must test a risky new change without touching live data. Where should you build and test it first?",
     "options": [
       "In a Sandbox",
-      "On paper",
-      "In an Excel sheet",
-      "Directly in Production on Sunday"
+      "In a separate production org",
+      "In a Trailhead Playground",
+      "Directly in Production after office hours"
     ]
   },
   {
     "q": "Which sandbox is a complete copy of production, including ALL records, useful for final testing?",
     "options": [
-      "Developer sandbox",
-      "Trial org",
+      "Partial Copy sandbox",
+      "Developer Pro sandbox",
       "Full sandbox",
-      "Empty sandbox"
+      "Developer sandbox"
     ]
   },
   {
     "q": "A person filled your website form but is not yet a confirmed customer. Which object should hold them first?",
     "options": [
       "Lead",
-      "Contract",
-      "Asset",
-      "Solution"
+      "Account",
+      "Contact",
+      "Opportunity"
     ]
   },
   {
     "q": "When a Lead is converted, which records can Salesforce create automatically?",
     "options": [
-      "Only a Dashboard",
-      "A new user",
-      "Only a Report",
+      "Account and Campaign",
+      "Opportunity and Quote",
+      "Contact and Case",
       "Account, Contact, and Opportunity"
     ]
   },
   {
     "q": "Marketing ran an email blast and wants to track its cost, responses, and results in Salesforce. Which object should they use?",
     "options": [
-      "Queue",
-      "Tab",
+      "Opportunity",
+      "Task",
       "Campaign",
-      "Case"
+      "Lead"
     ]
   },
   {
     "q": "Your company needs a ready-made app (for example, a document signing tool) inside Salesforce. Where do you find and install trusted apps?",
     "options": [
-      "Data Loader",
+      "The Setup Home page",
       "AppExchange",
-      "Recycle Bin",
-      "Schema Builder"
+      "The App Launcher",
+      "Lightning App Builder"
     ]
   },
   {
     "q": "Teams want to discuss records and share updates with each other inside Salesforce instead of long email chains. Which feature do they use?",
     "options": [
       "Chatter",
-      "Data Export",
-      "Login Hours",
-      "Validation Rules"
+      "Notes",
+      "Activities and Tasks",
+      "Case Comments"
     ]
   }
 ];

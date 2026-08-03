@@ -4,9 +4,9 @@ const QUESTIONS = [
   {
     "q": "What must every new Salesforce user account have?",
     "options": [
-      "A company car",
-      "An AppExchange app",
-      "A dashboard",
+      "A permission set",
+      "A role in the role hierarchy",
+      "A federation ID",
       "A unique username in email format"
     ]
   },
@@ -14,27 +14,27 @@ const QUESTIONS = [
     "q": "A Salesforce username must be unique across...",
     "options": [
       "ALL Salesforce organizations, not just yours",
-      "Your team only",
-      "One browser",
-      "Your city"
+      "All orgs owned by your company",
+      "Production orgs, but not sandboxes",
+      "Your own Salesforce org only"
     ]
   },
   {
     "q": "A user moves from Sales to Support. What do you update so their access matches the new job?",
     "options": [
-      "Their email signature",
+      "Their username and alias",
       "Their profile and role",
-      "Their profile photo",
-      "Their desk location"
+      "Their login IP ranges",
+      "Their language and locale settings"
     ]
   },
   {
     "q": "At 6 PM a user is suddenly logged out with a \"login hours\" message. Where is this restriction controlled?",
     "options": [
-      "The dashboard schedule",
-      "Their laptop battery",
+      "Login IP ranges on their profile",
+      "Session timeout in Session Settings",
       "Login hours on their profile",
-      "The Recycle Bin"
+      "The org's password policies"
     ]
   },
   {
@@ -50,71 +50,71 @@ const QUESTIONS = [
     "q": "A user stepped away for lunch and their session expired. What must they do?",
     "options": [
       "Simply log in again",
-      "Reinstall the browser",
-      "Create a new account",
-      "Call Salesforce support"
+      "Ask an admin to unlock their account",
+      "Ask an admin to reactivate their user",
+      "Request a password reset"
     ]
   },
   {
     "q": "A profile should not see an object AT ALL — no tab, no records, nothing. What do you remove?",
     "options": [
-      "The object's records only",
-      "The org logo",
+      "The object's tab from the app only",
+      "The object's page layout assignment",
       "The object's Read permission on the profile",
-      "The user's license"
+      "The sharing rules for the object"
     ]
   },
   {
     "q": "All accounts where Region = \"North\" must be visible to the whole North team. Which sharing tool?",
     "options": [
       "A criteria-based sharing rule",
-      "A new org",
+      "An owner-based sharing rule",
       "Manual sharing on each record",
-      "A report"
+      "The role hierarchy alone"
     ]
   },
   {
     "q": "When can a record owner use the manual \"Share\" button on a record?",
     "options": [
-      "Never",
-      "Only for dashboards",
-      "Only on Sundays",
+      "Only when the Org-Wide Default is Public Read/Write",
+      "Only when a sharing rule already exists",
+      "Never — only admins can share records",
       "When the Org-Wide Default is Private or Public Read Only"
     ]
   },
   {
     "q": "Org-Wide Default \"Public Read Only\" on Accounts means...",
     "options": [
-      "Everyone can edit everything",
-      "Accounts are visible on the public internet",
+      "Only the owner can view their accounts",
+      "Guest users on a public site can view accounts",
       "Everyone can view accounts, but only the owner (and those above) can edit",
-      "Nobody can see anything"
+      "Everyone can view and edit all accounts"
     ]
   },
   {
     "q": "What is a Permission Set GROUP used for?",
     "options": [
-      "Storing files",
+      "Sharing records with a group of users",
       "Bundling several permission sets together for one job role",
-      "Grouping dashboards",
-      "Combining two orgs"
+      "Assigning multiple profiles to one user",
+      "Grouping users into a public group"
     ]
   },
   {
     "q": "Which is a common way users confirm their identity for MFA in Salesforce?",
     "options": [
       "An authenticator app on their phone",
-      "A handwritten letter",
-      "A phone call to the CEO",
-      "A fax"
+      "A security question",
+      "Typing their password twice",
+      "A link sent to their email"
     ]
   },
   {
     "q": "What is an External ID field used for?",
     "options": [
-      "Making fields invisible",
-      "Faster internet",
-      "Coloring reports",
+      "Encrypting sensitive field values",
+      "Setting field-level security",
+      "Generating auto numbers for new records",
       "Matching records with an outside system during imports and upserts"
     ]
   },
@@ -130,27 +130,27 @@ const QUESTIONS = [
   {
     "q": "A duplicate rule can be set to either...",
     "options": [
-      "Delete both records",
+      "Merge the duplicates automatically",
       "Block the save, or allow it while showing an alert",
-      "Email the CEO",
-      "Merge automatically without asking"
+      "Lock both records for admin review",
+      "Delete the older record automatically"
     ]
   },
   {
     "q": "What does a MATCHING rule define?",
     "options": [
-      "Report colors",
-      "Which users match which profiles",
+      "Which fields are required at save",
+      "What happens after a duplicate is found",
       "How Salesforce decides that two records are duplicates",
-      "Login hours"
+      "How records are assigned to owners"
     ]
   },
   {
     "q": "An employee left and their 800 accounts must move to a new owner in one action. Which tool?",
     "options": [
-      "The Recycle Bin",
-      "A dashboard",
-      "Editing each account by hand",
+      "The Data Export Service",
+      "A sharing rule",
+      "The Data Import Wizard",
       "Mass Transfer Records"
     ]
   },
@@ -158,16 +158,16 @@ const QUESTIONS = [
     "q": "Another user deleted a record and it is still sitting in the Recycle Bin. Who can restore records deleted by OTHER users?",
     "options": [
       "An admin with Modify All Data",
-      "Any brand-new user",
-      "Only the customer",
+      "Only Salesforce customer support",
+      "Any user with Read access to the object",
       "Only the user who deleted it — no one else"
     ]
   },
   {
     "q": "How often can a Developer sandbox be refreshed?",
     "options": [
-      "Once per year",
-      "Never",
+      "Once every 5 days",
+      "Once per calendar month",
       "Once per day",
       "Every 29 days only"
     ]
@@ -176,27 +176,27 @@ const QUESTIONS = [
     "q": "You built and tested a new app in a sandbox. Which standard admin tool moves it to production?",
     "options": [
       "A Change Set",
-      "Email attachment",
-      "Copy-paste",
-      "USB drive"
+      "The Data Import Wizard",
+      "A sandbox refresh",
+      "The Lightning App Builder"
     ]
   },
   {
     "q": "Users need to write paragraph-long notes in a field. Which field type?",
     "options": [
-      "Checkbox",
-      "Phone",
-      "Currency",
+      "Text (255 characters)",
+      "Formula (Text)",
+      "Picklist (Multi-Select)",
       "Text Area (Long)"
     ]
   },
   {
     "q": "Which field type hides its value behind a mask, useful for sensitive numbers?",
     "options": [
-      "Percent",
-      "Auto Number",
+      "Text Area (Long)",
+      "Number",
       "Text (Encrypted)",
-      "URL"
+      "Auto Number"
     ]
   },
   {
@@ -212,17 +212,17 @@ const QUESTIONS = [
     "q": "You want a lookup field to only allow ACTIVE records to be selected. Which feature?",
     "options": [
       "A lookup filter",
-      "A bigger lookup window",
       "A validation rule on the parent",
-      "A report"
+      "A dependent picklist",
+      "A restricted picklist"
     ]
   },
   {
     "q": "A record's LOOKUP parent gets deleted. What normally happens to the child record?",
     "options": [
       "It is deleted too",
-      "It becomes an Account",
-      "It moves to another org",
+      "It becomes read only",
+      "Its owner changes to the system admin",
       "It stays — the lookup field is simply cleared"
     ]
   },
@@ -230,35 +230,35 @@ const QUESTIONS = [
     "q": "Which tool lets you create objects and fields by drag-and-drop while seeing relationships as a diagram?",
     "options": [
       "Schema Builder",
-      "Login History",
-      "The Recycle Bin",
-      "Data Loader"
+      "Object Manager",
+      "Flow Builder",
+      "Lightning App Builder"
     ]
   },
   {
     "q": "What appears as a small \"i\" icon next to a field to guide users while entering data?",
     "options": [
-      "A validation rule",
+      "The field description",
       "Help text",
-      "A permission set",
-      "The API name"
+      "The field's API name",
+      "A validation rule"
     ]
   },
   {
     "q": "Your company wants the word \"Accounts\" replaced with \"Clients\" everywhere in Salesforce. Which feature?",
     "options": [
-      "Field history",
-      "A new object",
+      "The Translation Workbench",
+      "Creating a new custom object",
       "Rename Tabs and Labels",
-      "A sandbox"
+      "Editing every page layout"
     ]
   },
   {
     "q": "What does a COMPACT layout control?",
     "options": [
-      "The org's storage",
-      "Login hours",
-      "The full page layout",
+      "The columns shown in a list view",
+      "The fields available to reports",
+      "The fields on the record detail page",
       "The key fields shown in the highlights panel at the top of a record"
     ]
   },
@@ -266,71 +266,71 @@ const QUESTIONS = [
     "q": "Where do you arrange the components users see on a Lightning record page?",
     "options": [
       "Lightning App Builder",
-      "Password policies",
-      "Data Import Wizard",
-      "The Recycle Bin"
+      "Object Manager",
+      "Schema Builder",
+      "The page layout editor"
     ]
   },
   {
     "q": "A flow must run automatically the moment a record is saved. Which flow type?",
     "options": [
       "Screen Flow",
-      "A report",
+      "Autolaunched Flow with no trigger",
       "Record-Triggered Flow",
-      "A paused flow"
+      "Schedule-Triggered Flow"
     ]
   },
   {
     "q": "If a new lead stays untouched for 3 days, a follow-up task must be created automatically. Which flow feature does the waiting?",
     "options": [
       "A scheduled path",
-      "A queue",
-      "A dashboard",
-      "Help text"
+      "An assignment element",
+      "A decision element",
+      "A subflow"
     ]
   },
   {
     "q": "Managers want an automatic email whenever any deal above 10 lakh is WON. Which combination works?",
     "options": [
-      "A weekly manual check",
-      "The import wizard",
-      "A new profile",
+      "A validation rule with an email message",
+      "A Chatter email digest",
+      "A weekly report subscription",
       "A record-triggered flow that sends an email alert"
     ]
   },
   {
     "q": "What does an email ALERT need in order to work?",
     "options": [
-      "A dashboard",
-      "The Recycle Bin",
+      "A report subscription",
+      "A validation rule",
       "An email template and recipients",
-      "A printer"
+      "An approval process"
     ]
   },
   {
     "q": "What do merge fields inside an email template do?",
     "options": [
-      "Change the org language",
+      "Attach the template to a letterhead",
       "Automatically insert record data, like the customer's name",
-      "Merge two templates",
-      "Delete the email"
+      "Combine two templates into one",
+      "Merge duplicate records"
     ]
   },
   {
     "q": "While a record is inside an approval process, what usually happens to it?",
     "options": [
       "It is locked from editing",
-      "It is deleted",
-      "It becomes public",
-      "It moves to another org"
+      "It is hidden from all users",
+      "Its owner changes to the approver",
+      "It is moved to a queue"
     ]
   },
   {
     "q": "Who can recall a record that was submitted for approval?",
     "options": [
-      "Only the customer",
-      "Nobody",
-      "Any read-only user",
+      "Only the assigned approver",
+      "Only the record owner's manager",
+      "Nobody — it cannot be recalled",
       "The person who submitted it, or an admin"
     ]
   },
@@ -339,34 +339,34 @@ const QUESTIONS = [
     "options": [
       "A Flow with a \"Post to Chatter\" action",
       "A validation rule",
-      "The Recycle Bin",
-      "Copy-paste by the rep"
+      "A report subscription",
+      "An email alert to the group"
     ]
   },
   {
     "q": "To stop bad data at the exact moment of saving, the simplest tool is...",
     "options": [
-      "A dashboard",
+      "An approval process",
       "A validation rule",
-      "An email",
-      "A weekly report"
+      "Field history tracking",
+      "A scheduled flow"
     ]
   },
   {
     "q": "Sales wants different Opportunity STAGES for \"New Business\" vs \"Renewals\". What controls which stages each type shows?",
     "options": [
-      "Report filters",
-      "Two separate orgs",
+      "A validation rule on the Stage field",
+      "Two separate Opportunity objects",
       "Sales Processes combined with record types",
-      "The Recycle Bin"
+      "Different page layouts only"
     ]
   },
   {
     "q": "Where is the master list of Opportunity stage values defined?",
     "options": [
-      "The user profile",
-      "Login History",
-      "The dashboard",
+      "The Opportunity record type",
+      "The forecast settings",
+      "The sales process",
       "The Stage picklist field values"
     ]
   },
@@ -374,54 +374,54 @@ const QUESTIONS = [
     "q": "Which standard Lead field typically moves through values like Open → Working → Qualified?",
     "options": [
       "Lead Status",
-      "Lead Logo",
-      "Lead City",
-      "Lead Phone"
+      "Lead Industry",
+      "Lead Rating",
+      "Lead Source"
     ]
   },
   {
     "q": "Your website's contact form should create Cases automatically. Which feature?",
     "options": [
       "Web-to-Lead",
-      "List views",
+      "Case assignment rules",
       "Web-to-Case",
-      "Email templates"
+      "Email-to-Case"
     ]
   },
   {
     "q": "What is the modern Lightning feature for support articles, replacing old Solutions?",
     "options": [
       "Salesforce Knowledge",
-      "Tasks",
-      "Chatter",
-      "Price Books"
+      "Salesforce Files",
+      "Chatter Questions",
+      "Case comments"
     ]
   },
   {
     "q": "To measure whether a marketing campaign made money, you compare its cost with...",
     "options": [
       "The number of emails sent only",
-      "The number of users",
-      "The logo quality",
+      "The number of leads created in the org",
+      "The number of campaign members added",
       "The revenue of opportunities linked to the campaign"
     ]
   },
   {
     "q": "\"Sent\" and \"Responded\" on a campaign are examples of...",
     "options": [
-      "Report formats",
-      "Login stages",
+      "Campaign types",
+      "Opportunity stages",
       "Campaign member statuses",
-      "User licenses"
+      "Lead statuses"
     ]
   },
   {
     "q": "From which record do you usually generate a Quote?",
     "options": [
-      "A Report",
-      "An Opportunity",
       "A Case",
-      "A Dashboard"
+      "An Opportunity",
+      "An Account",
+      "A Price Book"
     ]
   },
   {
@@ -429,16 +429,16 @@ const QUESTIONS = [
     "options": [
       "Chatter groups",
       "Queues",
-      "Roles",
-      "Record types"
+      "Public groups",
+      "Roles"
     ]
   },
   {
     "q": "Customers should log in to a website, see their own cases, and read help articles. Which Salesforce feature?",
     "options": [
       "The internal Salesforce login",
-      "Data Loader",
-      "The Setup menu",
+      "The Salesforce mobile app",
+      "Web-to-Case",
       "An Experience Cloud site (customer portal)"
     ]
   },
@@ -446,35 +446,35 @@ const QUESTIONS = [
     "q": "The org is close to its data storage limit. What is a sensible FIRST step?",
     "options": [
       "Check Storage Usage to find the biggest objects, then archive or delete old data",
-      "Delete all users",
-      "Turn off Salesforce",
-      "Buy a new laptop"
+      "Empty the Recycle Bin only",
+      "Delete unused reports and dashboards",
+      "Deactivate old users"
     ]
   },
   {
     "q": "What does a REPORT TYPE decide?",
     "options": [
-      "The report's colors",
+      "Who can run the report",
       "Which objects and fields are available to a report",
-      "The org's time zone",
-      "Who deleted the report"
+      "When the report refreshes",
+      "How the report rows are grouped"
     ]
   },
   {
     "q": "When do you need a CUSTOM report type?",
     "options": [
-      "Only for dashboards",
+      "Whenever a report needs a filter",
       "Every time you make any report",
       "When you need special object combinations, like \"Accounts with or without Contacts\"",
-      "Never"
+      "Only when a report feeds a dashboard"
     ]
   },
   {
     "q": "A report must compare blocks of Cases AND Opportunities side by side per account. Which report format?",
     "options": [
-      "A list view",
-      "A screen flow",
+      "Summary report",
       "Tabular report",
+      "Matrix report",
       "Joined report"
     ]
   },
@@ -500,45 +500,45 @@ const QUESTIONS = [
     "q": "Numbers in a report should show red when below target and green when above. Which feature?",
     "options": [
       "Conditional formatting",
-      "Field history",
-      "A new font",
-      "Login flows"
+      "A row-level formula",
+      "A bucket column",
+      "A cross filter"
     ]
   },
   {
     "q": "Which list view display lets users drag Opportunities between stage columns like sticky notes?",
     "options": [
+      "Table view",
       "Printable view",
-      "Setup tree",
-      "Recycle Bin",
+      "Split view",
       "Kanban view"
     ]
   },
   {
     "q": "The \"+\" Global Actions button in the header lets users...",
     "options": [
-      "Change other users' passwords",
-      "Close Salesforce",
+      "Open the Setup menu",
+      "Edit list view filters",
       "Create records like tasks and contacts from anywhere in Salesforce",
-      "Delete the org"
+      "Switch between Lightning apps"
     ]
   },
   {
     "q": "Where does an admin customize the navigation menu of the Salesforce MOBILE app?",
     "options": [
-      "A validation rule",
+      "The org's My Domain settings",
       "Salesforce Mobile App setup in Setup",
-      "The user's phone settings",
-      "The Recycle Bin"
+      "The App Launcher",
+      "Each user's personal settings"
     ]
   },
   {
     "q": "Which free built-in tool gives your org a security score with improvement suggestions?",
     "options": [
       "Security Health Check",
-      "A pie chart",
-      "The AppExchange home page",
-      "Login hours"
+      "Setup Audit Trail",
+      "Login History",
+      "Event Monitoring"
     ]
   }
 ];

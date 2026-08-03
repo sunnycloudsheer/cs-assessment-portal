@@ -5,8 +5,8 @@ const QUESTIONS = [
     "q": "An ex-employee rejoins the company after a year. What is the best practice for their Salesforce access?",
     "options": [
       "Create a brand new user and delete the old history",
-      "Let them use a colleague's login",
-      "Give them the admin login",
+      "Unfreeze the old user without reactivating it",
+      "Create a new user with the System Administrator profile",
       "Reactivate their old deactivated user so history stays connected"
     ]
   },
@@ -14,35 +14,35 @@ const QUESTIONS = [
     "q": "A consultant needs access for exactly 3 months. What should you plan from day one?",
     "options": [
       "Deactivate their user when the project ends",
-      "Share your own login",
-      "Nothing special",
-      "Give them a permanent admin account"
+      "Give them the System Administrator profile",
+      "Set their password to never expire",
+      "Delete their user record when the project ends"
     ]
   },
   {
     "q": "A user calls: \"Maximum login attempts exceeded\". What do you do?",
     "options": [
-      "Delete their account",
+      "Reset their security token",
       "Unlock the user from Setup",
-      "Buy a new license",
-      "Restart Salesforce"
+      "Change the org's password policies",
+      "Deactivate and reactivate the user"
     ]
   },
   {
     "q": "What is the key difference between FREEZING and DEACTIVATING a user?",
     "options": [
-      "Freezing deletes records",
-      "They are exactly the same",
+      "Freezing permanently deletes the user record",
+      "Freezing frees the license; deactivating only blocks login",
       "Freezing blocks login immediately but keeps the license; deactivating frees the license",
-      "Deactivating deletes the org"
+      "Deactivating removes the user's name from all records"
     ]
   },
   {
     "q": "What does the role hierarchy mainly control?",
     "options": [
-      "Salary levels",
-      "The color of the app",
-      "The order of names in meetings",
+      "Which apps and tabs users can open",
+      "The user's login hours and IP ranges",
+      "Which fields users can see on a record",
       "Record access — people higher up can see records of people below them"
     ]
   },
@@ -50,71 +50,71 @@ const QUESTIONS = [
     "q": "When designing security, which should you set FIRST?",
     "options": [
       "Org-Wide Defaults (most restrictive), then open up with sharing tools",
-      "Only page layouts",
-      "Nothing — keep everything public",
+      "Manual sharing on each record first",
+      "Set every object to Public Read/Write first",
       "Sharing rules first, OWD later"
     ]
   },
   {
     "q": "One user needs to build reports but colleagues with the same profile must not. What did you most likely assign?",
     "options": [
-      "A new org",
-      "A dashboard",
+      "The System Administrator profile",
+      "A dashboard subscription",
       "A permission set with report permissions",
-      "The admin profile"
+      "Viewer access on a report folder"
     ]
   },
   {
     "q": "\"View All\" on the Cases object vs \"View All Data\" — what is the difference?",
     "options": [
       "View All covers one object; View All Data covers every object in the org",
-      "View All Data is per record",
-      "They are identical",
-      "View All deletes cases"
+      "View All applies only to reports and dashboards",
+      "View All Data covers one object; View All covers the whole org",
+      "View All Data is granted record by record"
     ]
   },
   {
     "q": "A guest (not logged in) visitor on your public site gets access based on...",
     "options": [
-      "The admin profile",
-      "No profile at all",
-      "The CEO's profile",
+      "The Standard User profile",
+      "The System Administrator profile",
+      "The site owner's own profile",
       "A special limited guest user profile"
     ]
   },
   {
     "q": "Before an admin can log in as another user to troubleshoot, what is typically needed?",
     "options": [
-      "The user's personal password",
-      "A new license",
+      "A password reset performed on the user first",
+      "The user must be deactivated first",
       "The \"log in as any user\" setting enabled, or the user grants login access",
-      "Nothing at all"
+      "The user's personal password"
     ]
   },
   {
     "q": "Login IP ranges set on a PROFILE do what?",
     "options": [
-      "Only send a warning email",
+      "Apply only during the user's login hours",
       "Completely block logins from outside the allowed ranges for those users",
-      "Slow down the internet",
-      "Change the user's time zone"
+      "Ask only for a verification code outside the ranges",
+      "Log the attempt but still allow the login"
     ]
   },
   {
     "q": "What does DELEGATED administration allow?",
     "options": [
       "Giving a trusted non-admin limited admin rights, like managing users in one team",
-      "Giving everyone full admin",
-      "Deleting the org",
-      "Turning off security"
+      "Assigning the System Administrator profile to more users",
+      "Letting managers approve records in an approval process",
+      "Giving all users Modify All Data"
     ]
   },
   {
     "q": "After a CSV import, all dates appear shifted by one day. What is the likely cause?",
     "options": [
-      "Salesforce is broken",
-      "The dates were correct",
-      "The file was too small",
+      "A validation rule reformatted the dates",
+      "A duplicate rule changed the values",
+      "Field history tracking shifted the dates",
       "A time zone or date format mismatch in the file"
     ]
   },
@@ -122,9 +122,9 @@ const QUESTIONS = [
     "q": "After every Data Loader run, which two files tell you exactly what happened?",
     "options": [
       "The success file and the error file",
-      "Two dashboards",
-      "The invoice files",
-      "The logo and the license"
+      "The Setup Audit Trail and Login History",
+      "The field history and the Recycle Bin",
+      "The debug log and the event log"
     ]
   },
   {
@@ -132,25 +132,25 @@ const QUESTIONS = [
     "options": [
       "The Data Import Wizard",
       "Data Loader",
-      "A report",
-      "Deleting from a list view"
+      "Deleting from a list view",
+      "The Mass Delete Records tool in Setup"
     ]
   },
   {
     "q": "What does \"Hard Delete\" in Data Loader mean?",
     "options": [
-      "Records are exported",
-      "Records are hidden",
+      "Records are archived and can be restored later",
+      "Records go to the Recycle Bin for 15 days",
       "Records are permanently deleted and skip the Recycle Bin",
-      "Records are frozen"
+      "Records are hidden from list views only"
     ]
   },
   {
     "q": "Your ERP's account number should find and update matching Salesforce accounts during import. The Salesforce field must be marked as...",
     "options": [
-      "Required",
-      "Encrypted",
-      "A phone field",
+      "A required field",
+      "An encrypted field",
+      "A unique field",
       "An External ID"
     ]
   },
@@ -158,18 +158,18 @@ const QUESTIONS = [
     "q": "Why should big data operations be tested in a sandbox first?",
     "options": [
       "Mistakes in a sandbox cannot damage real production data",
-      "Sandboxes have more storage",
-      "Production has no Data Loader",
-      "Sandboxes are faster"
+      "Sandboxes have unlimited data storage",
+      "Data Loader cannot connect to production",
+      "Sandboxes bypass validation rules and triggers"
     ]
   },
   {
     "q": "What does a PARTIAL COPY sandbox contain?",
     "options": [
-      "Nothing at all",
-      "The full production data",
+      "The full production data and setup",
+      "Only records, without any setup",
       "All setup plus a sample of production data",
-      "Only dashboards"
+      "Only setup, with no records at all"
     ]
   },
   {
@@ -178,34 +178,34 @@ const QUESTIONS = [
       "Full sandbox",
       "Developer Pro sandbox",
       "Developer sandbox",
-      "All sandboxes"
+      "Partial Copy sandbox"
     ]
   },
   {
     "q": "A user deleted an important report by mistake. Where can it be restored from?",
     "options": [
-      "The AppExchange",
-      "The user's email",
-      "Login History",
+      "The Setup Audit Trail",
+      "Field history tracking",
+      "The weekly data export",
       "The Recycle Bin"
     ]
   },
   {
     "q": "You need a quick list of all accounts missing a phone number for cleanup. What is the fastest way?",
     "options": [
-      "Asking each rep",
-      "Deleting all accounts",
+      "A duplicate rule on Accounts",
+      "Field history tracking on the Phone field",
       "A report or list view filtered on \"Phone equals blank\"",
-      "Opening every account"
+      "A validation rule on the Phone field"
     ]
   },
   {
     "q": "You need to store a website address users can click. Which field type?",
     "options": [
-      "Checkbox",
+      "Phone",
       "URL",
       "Text Area",
-      "Number"
+      "Email"
     ]
   },
   {
@@ -222,7 +222,7 @@ const QUESTIONS = [
     "options": [
       "Single picklist",
       "Checkbox",
-      "Formula",
+      "Lookup field",
       "Multi-Select Picklist"
     ]
   },
@@ -230,35 +230,35 @@ const QUESTIONS = [
     "q": "Changing an existing custom field's type (for example text to picklist) carries what risk?",
     "options": [
       "Possible data loss — it must be done carefully",
-      "The org gets deleted",
-      "All users get logged out forever",
-      "No risk at all"
+      "The field's API name changes automatically",
+      "All page layouts reset to default",
+      "None — Salesforce converts all data automatically"
     ]
   },
   {
     "q": "What is a field's API name used for?",
     "options": [
-      "Nothing",
+      "The label users see on page layouts",
       "Referring to the field in formulas, flows and integrations",
-      "The org's domain",
-      "The label users see"
+      "Setting the field's help text",
+      "Controlling which users can see the field"
     ]
   },
   {
     "q": "Which formula approach joins two text values, like first and last name?",
     "options": [
-      "Using TODAY",
-      "Using SUM",
+      "Using the TEXT function",
+      "Using the SUM function",
       "Using the & (concatenate) operator",
-      "Using a checkbox"
+      "Using the VLOOKUP function"
     ]
   },
   {
     "q": "In a validation rule, what does ISBLANK(field) check?",
     "options": [
-      "Whether the user is new",
-      "Whether the org is full",
-      "Whether the field is red",
+      "Whether the field was just changed",
+      "Whether the field is visible to the user",
+      "Whether the field's value is zero",
       "Whether the field is empty"
     ]
   },
@@ -266,27 +266,27 @@ const QUESTIONS = [
     "q": "A formula field must show the date 30 days after the Close Date. What is the formula?",
     "options": [
       "CloseDate + 30",
-      "30 - CloseDate",
-      "TODAY() - CloseDate",
-      "CloseDate × 30"
+      "CloseDate - 30",
+      "ADDMONTHS(CloseDate, 30)",
+      "TODAY() + 30"
     ]
   },
   {
     "q": "Opportunities above 10 lakh should automatically show \"Hot\", others \"Normal\", in a read-only field. What do you build?",
     "options": [
-      "A manual text field",
-      "A report",
+      "A validation rule on the amount",
+      "A manual picklist reps update",
       "A formula field using IF",
-      "A new profile"
+      "A roll-up summary field"
     ]
   },
   {
     "q": "What happens right after you delete a custom field?",
     "options": [
       "It sits in deleted fields for 15 days before being erased permanently",
-      "The object is deleted too",
-      "It is gone forever instantly",
-      "The org locks"
+      "It moves to the Recycle Bin for 30 days",
+      "It is permanently erased immediately",
+      "It stays hidden but keeps working in formulas"
     ]
   },
   {
@@ -301,36 +301,36 @@ const QUESTIONS = [
   {
     "q": "In a record-triggered flow, a BEFORE-SAVE (fast field update) flow is best for...",
     "options": [
-      "Deleting users",
-      "Building dashboards",
+      "Creating related child records",
+      "Updating other related records",
       "Updating fields on the same record that triggered it — quickly",
-      "Sending letters"
+      "Sending email alerts to the record owner"
     ]
   },
   {
     "q": "A flow should run ONLY when the Stage changes to Closed Won, not on every edit. What do you configure?",
     "options": [
-      "Login hours",
+      "An assignment rule on the opportunity",
       "Entry conditions set to run only when the record is updated to meet them",
-      "Nothing — flows always run on every edit",
-      "A new object"
+      "A validation rule on the Stage field",
+      "A scheduled path that checks the stage daily"
     ]
   },
   {
     "q": "What should you ALWAYS do with a new flow before activating it in production?",
     "options": [
       "Test and debug it, ideally in a sandbox",
-      "Activate first, test later",
-      "Email it to the CEO",
-      "Print it"
+      "Activate it right away and watch live records",
+      "Delete all older flow versions first",
+      "Set it to run only for admin users"
     ]
   },
   {
     "q": "Having many separate automations firing on the same object can cause...",
     "options": [
-      "Faster performance always",
-      "More storage",
-      "Better security automatically",
+      "Faster saves, because the work is shared",
+      "No effect — the run order never matters",
+      "Extra data storage being used",
       "Conflicts and slow saves — automation should be planned and organized"
     ]
   },
@@ -338,35 +338,35 @@ const QUESTIONS = [
     "q": "An email alert from a flow never arrives. Which admin-side setting is a common cause?",
     "options": [
       "Email Deliverability set to restricted in the org",
-      "The report folder is private",
-      "Too many dashboards in the org",
-      "The user's password expired"
+      "Field history tracking is turned off",
+      "The recipient's profile has no API access",
+      "The org-wide sharing default is set to Private"
     ]
   },
   {
     "q": "A lead created MANUALLY did not get auto-assigned, but web leads do. What is the likely reason?",
     "options": [
-      "Assignment rules never work",
+      "Assignment rules only ever work for web-to-lead",
       "The \"Assign using active assignment rule\" checkbox was not ticked when saving",
-      "The org is full",
-      "The lead is too new"
+      "Assignment rules run only after lead conversion",
+      "The Lead Source field was left blank"
     ]
   },
   {
     "q": "Which of these can a QUEUE be an owner of?",
     "options": [
-      "Users",
-      "Dashboards",
+      "Reports and Dashboards",
+      "Accounts and Contacts",
       "Leads and Cases",
-      "Page layouts"
+      "Users and Roles"
     ]
   },
   {
     "q": "A time-dependent action is waiting to fire, but the record stops matching the rule before the time comes. What happens?",
     "options": [
-      "The record is deleted",
-      "The admin is logged out",
-      "It fires anyway",
+      "It fires immediately instead",
+      "It stays queued until the record matches again",
+      "It still fires at the scheduled time",
       "The pending action is cancelled automatically"
     ]
   },
@@ -374,35 +374,35 @@ const QUESTIONS = [
     "q": "A rep says a converted lead has \"disappeared\". Where did its information actually go?",
     "options": [
       "Into the newly created Account, Contact and Opportunity",
-      "It is lost forever",
-      "It was emailed away",
+      "Back into the lead queue as unread",
+      "Into a new case and solution",
       "Into the Recycle Bin"
     ]
   },
   {
     "q": "One person works with SEVERAL companies you sell to. Which feature relates one contact to multiple accounts?",
     "options": [
+      "Account hierarchies",
       "Duplicate rules",
-      "Web-to-Lead",
       "Account Contact Relationships",
-      "A second email field"
+      "Contact roles on opportunities"
     ]
   },
   {
     "q": "What are Person Accounts used for?",
     "options": [
       "Selling to individual people rather than companies",
-      "Internal HR records",
-      "Company mergers",
-      "Storing products"
+      "Storing each account's employees",
+      "Linking one contact to many accounts",
+      "Managing internal Salesforce users"
     ]
   },
   {
     "q": "A customer replies to an email about a CLOSED case and a new case opens automatically. Which settings control this behavior?",
     "options": [
-      "Password policies",
-      "Dashboard filters",
-      "The role hierarchy",
+      "Web-to-Case settings",
+      "Case assignment rules",
+      "Case escalation rules",
       "Email-to-Case settings"
     ]
   },
@@ -418,27 +418,27 @@ const QUESTIONS = [
   {
     "q": "Agents want one workspace showing the customer's cases, history and details side by side with tabs. Which feature?",
     "options": [
-      "Login History",
+      "The Salesforce mobile app",
       "The Service Console",
-      "The Recycle Bin",
-      "A printed file"
+      "A dashboard of open cases",
+      "A case list view with filters"
     ]
   },
   {
     "q": "Before reps can add Opportunity Products to deals, what must the admin set up first?",
     "options": [
       "Products and a Price Book",
-      "A dashboard",
-      "Chatter",
-      "Field history"
+      "Quotes and orders",
+      "A sales process with record types",
+      "Opportunity teams"
     ]
   },
   {
     "q": "In forecasting, what does the \"Commit\" category roughly mean?",
     "options": [
-      "Deals that are lost",
-      "Deleted deals",
-      "Deals with no amount",
+      "Deals already closed and won",
+      "Long-shot deals that might still close",
+      "Every open deal in the pipeline",
       "Deals the rep is confident will close this period"
     ]
   },
@@ -446,35 +446,35 @@ const QUESTIONS = [
     "q": "Support agents keep typing the same reply sentences again and again. Which feature gives them ready-made snippets?",
     "options": [
       "Quick Text",
-      "A second monitor",
+      "Case comments",
       "Field history",
-      "Longer keyboards"
+      "Email letterheads"
     ]
   },
   {
     "q": "A report should show each rep's WIN RATE (won vs total). What do you add to the report?",
     "options": [
-      "More colors",
+      "A bucket column",
       "A summary formula",
-      "A login flow",
-      "A new object"
+      "A chart component",
+      "A row-level formula"
     ]
   },
   {
     "q": "One dashboard should let viewers switch between regions themselves. Which feature?",
     "options": [
-      "A new org per region",
-      "Ten separate dashboards",
+      "A separate dashboard for each region",
+      "A dynamic dashboard",
       "A dashboard filter",
-      "Field history"
+      "A scheduled dashboard refresh"
     ]
   },
   {
     "q": "A manager wants a report's results emailed automatically every Monday morning. Which feature?",
     "options": [
-      "A dashboard filter",
-      "Field history tracking",
       "Exporting the report manually every Monday",
+      "A public report folder",
+      "A dashboard subscription",
       "A report subscription"
     ]
   },
@@ -490,19 +490,19 @@ const QUESTIONS = [
   {
     "q": "Users want to edit several records quickly, directly inside a list view. Which feature?",
     "options": [
-      "Exporting to Excel and back",
-      "A validation rule",
+      "Exporting to Excel and importing back",
+      "A quick action on each record page",
       "Inline editing in the list view",
-      "Deleting and recreating"
+      "The Data Import Wizard"
     ]
   },
   {
     "q": "What does the activity timeline on a record show?",
     "options": [
       "Past and upcoming tasks, events, calls and emails for that record",
-      "Other users' passwords",
-      "The org's storage",
-      "The full setup menu"
+      "The record's approval history",
+      "Field changes tracked on the record",
+      "The login history of the record owner"
     ]
   },
   {
@@ -517,28 +517,28 @@ const QUESTIONS = [
   {
     "q": "Reps live in their email all day. How can they log emails and create records straight from Outlook or Gmail?",
     "options": [
-      "Screenshots",
-      "They cannot",
+      "Web-to-Lead forms",
+      "Copying each email into Chatter manually",
       "The Salesforce integration for Outlook/Gmail",
-      "Copy-paste everything manually"
+      "Email-to-Case"
     ]
   },
   {
     "q": "Where does an admin check the org's licenses, limits and edition details?",
     "options": [
-      "The AppExchange",
+      "Login History",
       "The Company Information page in Setup",
-      "The Recycle Bin",
-      "A dashboard"
+      "The Setup Audit Trail",
+      "The Object Manager"
     ]
   },
   {
     "q": "A user wants to find a customer's name across records, files and posts at once. What do they use?",
     "options": [
       "The Global Search bar",
-      "Opening every tab",
-      "Login History",
-      "A validation rule"
+      "A list view search box",
+      "The Recently Viewed list",
+      "A report on each object"
     ]
   }
 ];
