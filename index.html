@@ -17,11 +17,9 @@
   .container { max-width: 920px; margin: 0 auto; padding: 24px 16px 60px; }
   .card { background: var(--white); border: 1px solid var(--border); border-radius: 18px; padding: 32px; box-shadow: var(--shadow); }
   h1 { color: var(--navy); font-size: 28px; letter-spacing: -.3px; }
-  .brand-row { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
-  .logo-cloud { width: 76px; height: auto; flex-shrink: 0; }
-  .logo-word { display: flex; flex-direction: column; line-height: .95; font-weight: 900; letter-spacing: 3px; font-size: 22px; }
-  .logo-word .w1 { color: #1b4a80; } .logo-word .w2 { color: #f1a008; }
-  .brand-sub { color: var(--muted); font-size: 10.5px; letter-spacing: 2.2px; font-weight: 700; margin-top: 6px; text-transform: uppercase; }
+  .brand-row { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; margin-bottom: 18px; }
+  .logo-img { height: 64px; width: auto; max-width: 100%; }
+  .brand-sub { color: var(--muted); font-size: 11px; letter-spacing: 2.4px; font-weight: 700; text-transform: uppercase; }
   .subtitle { color: var(--muted); margin: 6px 0 22px; font-size: 15.5px; }
   .chip-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 22px; }
   .chip { background: #eef6ff; color: var(--blue-dark); border: 1px solid #cfe6fb; border-radius: 999px; padding: 7px 16px; font-size: 13.5px; font-weight: 700; }
@@ -91,15 +89,8 @@
   <!-- START SCREEN -->
   <div id="screen-start" class="card">
     <div class="brand-row">
-      <svg class="logo-cloud" viewBox="0 0 130 92" xmlns="http://www.w3.org/2000/svg" aria-label="Cloudsheer logo">
-        <path d="M46 84 C33 84 24 75 24 65 C24 56 30 49 39 48 C39 36 50 28 61 30 C66 23 79 21 86 28 C97 24 108 32 108 43 C117 45 122 54 120 63 C118 74 108 84 96 84 Z" fill="#fff" stroke="#f1a008" stroke-width="7" stroke-linejoin="round"/>
-        <path d="M26 70 C13 70 5 60 5 51 C5 42 11 35 20 34 C20 22 31 14 42 16 C47 9 60 7 67 14 C78 10 89 18 89 29 C98 31 103 40 101 49 C99 60 90 70 78 70 Z" fill="#fff" stroke="#1b4a80" stroke-width="7" stroke-linejoin="round"/>
-        <path d="M13 57 C36 68 64 63 90 40 C71 51 49 55 29 48 C21 45 15 51 13 57 Z" fill="#1b4a80"/>
-      </svg>
-      <div class="logo-word">
-        <span class="w1">CLOUD</span><span class="w2">SHEER</span>
-        <span class="brand-sub">Assessment Portal</span>
-      </div>
+      <img class="logo-img" src="cloudsheer-logo.png" alt="Cloudsheer Consulting logo">
+      <span class="brand-sub">Assessment Portal</span>
     </div>
     <h1>Salesforce Administrator Assessment</h1>
     <p class="subtitle">Official recruitment assessment — read the instructions carefully before you begin.</p>
@@ -156,16 +147,9 @@
   <!-- RESULT SCREEN -->
   <div id="screen-result" class="hidden">
     <div class="card" style="text-align:center;">
-      <div class="brand-row" style="justify-content:center;">
-        <svg class="logo-cloud" viewBox="0 0 130 92" xmlns="http://www.w3.org/2000/svg" aria-label="Cloudsheer logo">
-          <path d="M46 84 C33 84 24 75 24 65 C24 56 30 49 39 48 C39 36 50 28 61 30 C66 23 79 21 86 28 C97 24 108 32 108 43 C117 45 122 54 120 63 C118 74 108 84 96 84 Z" fill="#fff" stroke="#f1a008" stroke-width="7" stroke-linejoin="round"/>
-          <path d="M26 70 C13 70 5 60 5 51 C5 42 11 35 20 34 C20 22 31 14 42 16 C47 9 60 7 67 14 C78 10 89 18 89 29 C98 31 103 40 101 49 C99 60 90 70 78 70 Z" fill="#fff" stroke="#1b4a80" stroke-width="7" stroke-linejoin="round"/>
-          <path d="M13 57 C36 68 64 63 90 40 C71 51 49 55 29 48 C21 45 15 51 13 57 Z" fill="#1b4a80"/>
-        </svg>
-        <div class="logo-word" style="text-align:left;">
-          <span class="w1">CLOUD</span><span class="w2">SHEER</span>
-          <span class="brand-sub">Assessment Result</span>
-        </div>
+      <div class="brand-row" style="align-items:center;">
+        <img class="logo-img" src="cloudsheer-logo.png" alt="Cloudsheer Consulting logo">
+        <span class="brand-sub">Assessment Result</span>
       </div>
       <div id="result-badge"></div>
       <div class="score-ring" id="score-ring">
