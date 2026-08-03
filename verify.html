@@ -73,7 +73,7 @@
 
       $('valid-box').className = 'valid ' + (genuine ? 'ok' : 'bad');
       $('valid-box').textContent = genuine
-        ? '✅ Code is GENUINE — this result was produced by the test.'
+        ? '✅ Code is GENUINE — this result was produced by the assessment.'
         : '⚠️ WARNING: signature does not match — this code may have been modified!';
       const pass = r.p >= PASS_PERCENT;
       $('badge').className = 'badge ' + (pass ? 'pass' : 'fail');
@@ -83,7 +83,7 @@
         row('Score', r.c + ' / ' + r.t + ' (' + r.p + '%)') +
         row('Questions answered', r.a + ' of ' + r.t) +
         row('Time used', r.m + ' min ' + r.s + ' sec' + (r.o ? ' — time expired, auto-submitted' : '')) +
-        row('Tab switches during test', r.x) +
+        row('Tab switches during assessment', r.x) +
         row('Completed at', esc(String(r.d)));
       $('output').classList.remove('hidden');
     } catch (e) {
