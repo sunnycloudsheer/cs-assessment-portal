@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Cloudsheer Assessment Portal</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☁️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/app.css">
+</head>
+<body>
+
+  <!-- NO INVITATION SCREEN -->
+  <div id="screen-noinvite" class="start-wrap hidden">
+    <div class="card start-card" style="text-align:center;">
+      <img class="start-logo" src="../../assets/cloudsheer-logo.png" alt="Cloudsheer Consulting logo" style="margin:0 auto 6px;">
+      <div class="eyebrow">Assessment Portal</div>
+      <h1>Personal invitation required</h1>
+      <p class="subtitle" style="margin-top:14px;">This assessment can only be opened with a personal invitation link.<br>
+      Please use the exact link that was sent to you by the recruiter.<br>
+      If your link does not work, contact the recruiter for a new one.</p>
+    </div>
+  </div>
+
+  <!-- START SCREEN -->
+  <div id="screen-start" class="start-wrap hidden">
+    <div class="card start-card">
+      <img class="start-logo" src="../../assets/cloudsheer-logo.png" alt="Cloudsheer Consulting logo">
+      <div class="eyebrow">Assessment Portal</div>
+      <h1>Salesforce Administrator Assessment</h1>
+      <p class="subtitle">Official recruitment assessment — read the instructions carefully before you begin.</p>
+      <div class="chip-row">
+        <span class="chip">📝 60 Questions</span>
+        <span class="chip">⏱ 60 Minutes</span>
+        <span class="chip">🎯 Pass: 65%</span>
+        <span class="chip">🚫 No negative marking</span>
+      </div>
+      <div class="identity">
+        <div class="id-label">This assessment is for</div>
+        <div class="id-name" id="id-name"></div>
+        <div class="id-email" id="id-email"></div>
+      </div>
+      <div class="rules-title" style="margin-top:20px;">Instructions</div>
+      <ul class="rules">
+        <li>Each question has <strong>one correct answer</strong>.</li>
+        <li>The timer keeps running even if you refresh or close the page — it <strong>cannot be paused or reset</strong>.</li>
+        <li>When time is over, the assessment <strong>locks automatically</strong> and your answers are submitted.</li>
+        <li>Your invitation link works <strong>only once</strong> on this device.</li>
+        <li>Do not switch tabs or windows — <strong>tab switches are recorded</strong> and shown in your result.</li>
+        <li>When you finish, send the <strong>Result Code</strong> and a <strong>screenshot</strong> of your result to the recruiter.</li>
+      </ul>
+      <p id="start-error" class="form-error hidden">Something went wrong. Please try again.</p>
+      <div style="margin-top:10px;">
+        <button class="btn block" id="btn-start" style="padding:15px;">Start</button>
+        <p class="start-note">The 60-minute timer begins as soon as you click Start.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- EXAM SCREEN -->
+  <div id="screen-test" class="hidden">
+    <div class="topbar">
+      <div class="topbar-inner">
+        <img class="topbar-logo" src="../../assets/cloudsheer-logo.png" alt="Cloudsheer">
+        <div class="topbar-mid">
+          <div class="topbar-label">Salesforce Admin Assessment</div>
+          <div class="topbar-name" id="test-cand"></div>
+        </div>
+        <div class="timer" id="timer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="13" r="8" stroke="currentColor" stroke-width="2"/><path d="M12 9v4l2.5 2.5M9 2h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <span id="timer-text">60:00</span>
+        </div>
+      </div>
+      <div class="progress-track"><div class="progress-bar" id="progress-bar"></div></div>
+    </div>
+
+    <div class="exam-wrap">
+      <div class="card q-card">
+        <div class="q-head">
+          <div class="qnum" id="q-num"></div>
+          <button class="mark-btn" id="btn-mark">⚑ <span id="mark-label">Mark for review</span></button>
+        </div>
+        <div class="qtext" id="q-text"></div>
+        <div id="q-options"></div>
+        <div class="q-nav">
+          <button class="btn secondary" id="btn-prev">← Previous</button>
+          <button class="btn" id="btn-next">Next →</button>
+        </div>
+      </div>
+
+      <div class="sidebar">
+        <div class="card side-card">
+          <div class="side-title">Questions</div>
+          <div class="answered-line" id="progress-text"></div>
+          <div class="palette" id="palette"></div>
+          <div class="legend">
+            <span><span class="dot g"></span> Answered</span>
+            <span><span class="dot a"></span> Marked</span>
+            <span><span class="dot"></span> Not answered</span>
+            <span><span class="dot c"></span> Current</span>
+          </div>
+        </div>
+        <button class="btn ghost-danger block" id="btn-submit" style="padding:14px;">Submit Assessment</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUBMIT MODAL -->
+  <div id="submit-modal" class="modal-overlay hidden">
+    <div class="modal">
+      <h2>Submit assessment?</h2>
+      <p>Once you submit, you cannot come back to the questions.</p>
+      <div class="stats">
+        <div><span>Answered</span><span id="m-answered"></span></div>
+        <div id="m-unanswered-row"><span>Not answered</span><span class="warn" id="m-unanswered"></span></div>
+        <div id="m-marked-row"><span>Marked for review</span><span id="m-marked"></span></div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn secondary" id="m-cancel">Keep working</button>
+        <button class="btn danger" id="m-confirm">Submit now</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESULT SCREEN -->
+  <div id="screen-result" class="result-wrap hidden">
+    <div class="card result-card">
+      <img class="result-logo" src="../../assets/cloudsheer-logo.png" alt="Cloudsheer Consulting logo">
+      <div class="result-sub">Assessment Result</div>
+      <div id="result-badge"></div>
+      <div class="score-ring" id="score-ring">
+        <div class="inner">
+          <div class="score-pct" id="result-pct"></div>
+          <div class="score-frac" id="result-frac"></div>
+        </div>
+      </div>
+      <table class="result-table" id="result-table"></table>
+      <div class="code-box">
+        <div class="code-title">🔑 Your Result Code — copy and send this to the recruiter</div>
+        <code id="result-code"></code>
+        <button class="copy-btn" id="btn-copy">Copy Result Code</button>
+        <div class="copy-hint" id="copy-hint"></div>
+      </div>
+      <div class="note info">📸 Also take a screenshot of this page and send it together with the code.</div>
+      <div class="note lock">🔒 This assessment is now locked and cannot be taken again on this device.</div>
+    </div>
+  </div>
+
+  <footer>© Cloudsheer Consulting — Assessment Portal</footer>
+
+<script>
+  window.TEST_CONFIG = {
+    id: 'sf-admin-2',
+    title: 'Salesforce Administrator Assessment — Set B',
+    minutes: 60,
+    passPercent: 65
+  };
+</script>
+<script src="questions.js"></script>
+<script src="../../assets/app.js"></script>
+</body>
+</html>
